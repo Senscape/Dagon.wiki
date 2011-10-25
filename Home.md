@@ -1,13 +1,13 @@
 Welcome to the Dagon wiki!
 
-## Installation
+### Installation
 
-## Development
+### Development
 
 * [[In-game Editor]]
 
-## Roadmap
+### Roadmap
 
-## Programming Reference
+### Programming Reference
 
-## Features Wishlist
+### Features Wishlist

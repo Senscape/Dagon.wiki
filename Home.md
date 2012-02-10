@@ -1,3 +1,5 @@
+![Logo](https://github.com/downloads/agustincordes/Dagon/BrandSmall.png)
+
 Welcome to the Dagon wiki!
 
 ### Installation
@@ -15,3 +17,5 @@ All commits to master branch should ensure full compatibility through all curren
 ### Programming Reference
 
 ### Features Wishlist
+
+### Credits

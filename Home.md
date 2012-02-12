@@ -8,7 +8,7 @@ Welcome to the Dagon wiki!
 
 All commits to master branch should ensure full compatibility through all currently supported platforms. For example, if you must change the DGSystem header then make sure you propagate the changes to all versions of the module. If you are going to try something that you know beforehand it isn't portable, then do it in a branch.
 
-Note about VS C++ 2010.
+Note about VS C++ 2010: http://wronso.com/blog/553/why-does-visual-studio-2010-create-ipch-folder-and-sdf-file.html
 
 ### Development
 

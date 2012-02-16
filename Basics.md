@@ -4,13 +4,13 @@ Everything in Dagon is object-oriented. You can manipulate all the objects you c
 	
 Which means a room contains nodes which in turn can contain spots. Let's see in detail what each object does:
 
-* Rooms
+* Room
 
 	_Works as a container for any number of nodes, which share any properties the room has. For example, an audio object that plays music or the default footstep sound. Every time a node is accessed inside the current room, the engine will look for properties first inside the node, then in the owning room. Therefore, if a node doesn't have a footstep sound, Dagon will load the container default._
 	
 	_While you are able to load and link to nodes directly, the engine requires that every single node is contained inside a room._
 	
-* Nodes
+* Node
 
 	_They are represented as a cubemap with six faces in the engine. Each face is like a canvas of sorts in which you can "draw" spots. This object has a very handy feature which allows you to load a set of textures directly from a bundle, literally allowing the creation of nodes in a single line. You are always able to load the base textures individually._
 	

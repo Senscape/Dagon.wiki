@@ -4,7 +4,7 @@ Welcome to the Dagon wiki!
 
 ### Installation
 
-Set the working folder.
+Set the working folder. Versioning.
 
 ### Guidelines
 

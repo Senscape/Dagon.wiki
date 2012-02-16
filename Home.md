@@ -21,12 +21,8 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 
 ### Credits
 
-**Programming:**
+Programming: Agustín Cordes
 
-Agustín Cordes
-
-**Contributors:**
-
-Gerardo Heidel
+Contributors: Gerardo Heidel
 
 All the respective licenses and mentions of every library used in Dagon are detailed in the Credits.rtf file which is bundled with the engine.

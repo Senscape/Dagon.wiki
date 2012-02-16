@@ -1,12 +1,10 @@
-## Guidelines
-
 ### Foreword
 
 For practical reasons, we have adopted OS X as our primary development platform, hence the reason why the project is organized according to the Xcode (the IDE distributed by Apple) standards. This also means that it's possibly the OS X port of Dagon gains features before other versions (see note regarding compatibility). However, this would always be transitory as the ultimate goal is that Dagon performs exactly the same across all supported devices.
 
 ### Folder Structure
 
-- Dagon\
+- Dagon/
 
 	_The actual code resides here._
 
@@ -14,7 +12,7 @@ For practical reasons, we have adopted OS X as our primary development platform,
 
 	_The Xcode project for OS X._
 
-- Documents\
+- Documents/
 
 	_This folder includes the License, Credits, and several combinations of the Dagon logo. Future documentation based on this Wiki will be bundled with the engine inside this folder._
 	
@@ -22,11 +20,11 @@ For practical reasons, we have adopted OS X as our primary development platform,
 
 	_This file contains information about the application for Xcode._
 	
-- Libraries\
+- Libraries/
 
 	_External libraries such as Theora and Lua are included here for convenience along with their headers. Note this folder is for OS X only._
 
-- Other Sources\
+- Other Sources/
 
 	_Files not directly associated with Dagon are included here. For example, the source of the Luna.h template._
 
@@ -34,15 +32,15 @@ For practical reasons, we have adopted OS X as our primary development platform,
 
 	_The typical Readme file in Markdown format, which is readable with any plain text editor and is later nicely formatted by Github._
 
-- Resources\
+- Resources/
 
 	_Resources such as icon and strings for OS X._
 
-- Sample\
+- Sample/
 
 	_This folder includes a brief excerpt of the Asylum project and is fully editable._
 
-- Windows\
+- Windows/
 
 	_Includes a Microsoft Visual C++ Express 2010 project and different Libraries and Resources folders for Windows._
 	

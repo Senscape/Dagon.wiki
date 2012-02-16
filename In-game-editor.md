@@ -1,5 +1,3 @@
-## In-Game Editor
-
 The following section describes the current features planned for the in-game editor.
 
 ### Drawing of spots

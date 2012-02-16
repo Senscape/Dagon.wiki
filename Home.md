@@ -12,6 +12,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 
 ### Tutorials
 
+* [[Basics]]
 * [[First Steps]]
 
 ### Roadmap

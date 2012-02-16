@@ -13,9 +13,7 @@ Note about VS C++ 2010: http://wronso.com/blog/553/why-does-visual-studio-2010-c
 ### Development
 
 * [[Guidelines]]
-
 * [[Programming Reference]]
-
 * [[In-game Editor]]
 
 ### Tutorials
@@ -25,7 +23,6 @@ Note about VS C++ 2010: http://wronso.com/blog/553/why-does-visual-studio-2010-c
 ### Roadmap
 
 * [[1.0]]
-
 * [[Features Wishlist]]
 
 ### Credits

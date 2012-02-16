@@ -1,16 +1,8 @@
-![Logo](https://github.com/downloads/agustincordes/Dagon/BrandSmall.png)
+![Logo](https://github.com/downloads/Senscape/Dagon/BrandSmall.png)
 
-Welcome to the Dagon wiki!
+Welcome to the Dagon Wiki. This is an ongoing effort to document the internals of the engine, explain its usage to newcomers with tutorials, share tips, and plan ahead. Anything goes as long it is related to Dagon, for example tips to render cubemaps in Blender or other modeling applications.
 
-### Installation
-
-Set the working folder. Versioning.
-
-### Guidelines
-
-All commits to master branch should ensure full compatibility through all currently supported platforms. For example, if you must change the DGSystem header then make sure you propagate the changes to all versions of the module. If you are going to try something that you know beforehand it isn't portable, then do it in a branch.
-
-Note about VS C++ 2010: http://wronso.com/blog/553/why-does-visual-studio-2010-create-ipch-folder-and-sdf-file.html
+If you wish to contribute to the engine code, please make sure you review the Guidelines in the development section. We thank you in advance your contribution! 
 
 ### Development
 

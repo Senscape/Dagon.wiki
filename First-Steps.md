@@ -1,4 +1,4 @@
-This short tutorial assumes that you have some resources for testing. It is advised you try this with the resources provided in the Asylum sample. Note these are stored inside a 'Catalog' folder. We will discuss in detail what this means and their format later.
+This short tutorial assumes that you have some resources for testing. It is advised you try this with the resources provided in the **Asylum** sample. Note these are stored inside a 'Catalog' folder. We will discuss in detail what this means and their format later.
 
 Creating a node is very simple:
 
@@ -12,6 +12,6 @@ Linking nodes between them is also very easy. While you can always do this manua
 
 `cafeteria1:link({ N = cafeteria2 })`
 
-Which means the **cafeteria1** node is now linked to the **cafeteria2** node in the _north_ direction. All eight cardinal directions are supported, as well as up and down: N, S, E, W, NE, NW, SE, SE, U, D
+Which means the **cafeteria1** node is now linked to the **cafeteria2** node in the _north_ direction. All eight cardinal directions are supported, as well as up and down: N, S, E, W, NE, NW, SE, SW, U, D
 
 Note this will create links with predefined spots sizes and locations, which may be tweaked later.

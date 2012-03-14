@@ -14,4 +14,4 @@ Linking nodes between them is also very easy. While you can always do this manua
 
 Which means the **cafeteria1** node is now linked to the **cafeteria2** node in the _north_ direction. All eight cardinal directions are supported, as well as up and down: N, S, E, W, NE, NW, SE, SW, U, D
 
-Note this will create links with predefined spots sizes and locations, which may be tweaked later...
+Note this will create links with predefined spots sizes and locations, which may be tweaked later.

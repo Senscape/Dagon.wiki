@@ -1,4 +1,4 @@
-# General
+# Cube-maps from Blender
 To see more general information about how Dagon works and what kind of files it expects, read elsewhere (fix later)
 
 Blender is a popular open-source 3D modeling and animation program with surprisingly professional results.  We must assume here that the reader is already familiar with using Blender.

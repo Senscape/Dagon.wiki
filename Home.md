@@ -15,6 +15,10 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 * [[Basics]]
 * [[First Steps]]
 
+### Creating Media for Dagon
+
+* [[How to make cube-maps from Blender]]
+
 ### Roadmap
 
 * [[1.0]]

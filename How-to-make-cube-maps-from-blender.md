@@ -6,7 +6,7 @@ Blender is a popular open-source 3D modeling and animation program with surprisi
 Each 'node' in Dagon represents a view in the game.  The view can be either a single shot (usually called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
 
 Panoramic images assume the viewer is at a particular location, and their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.  To correctly create those images for a seamless effect, the images must be rendered correctly.
-![cube-face projection]([Imgur](http://i.imgur.com/fXyYI.png))
+
 
 ## Steps
 ###  General issues to avoid (or not)

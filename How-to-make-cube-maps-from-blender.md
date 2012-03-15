@@ -35,7 +35,7 @@ Panoramic images assume the viewer is at a particular location, and their view c
        * 4096 (?) ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
               desired for players with powerful computers.
     
-### Setup a camera in Blender.  
+### Setup a camera
     * Set the camera's field-of-view to 90 degrees exactly.
     * Put the camera's location at the center of wherever the viewpoint will be in the modeling environment.
     * There are six images for each cube face.

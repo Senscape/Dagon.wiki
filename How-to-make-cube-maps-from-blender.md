@@ -64,9 +64,9 @@ desired for players with powerful computers.
 has been rendered.  (Dagon itself does not care what names are used.  The code will contain the file-names.)
 
 * A more automated alternative is to use the animation feature of Blender. In the render panel of Blender, set the
-output path to the desired folder and file-name, but add a # in the file-name. This will cause the animation frame
+output path to the desired folder and file-name, but add a '#' in the file-name. This will cause the animation frame
 number to be inserted into the file-name.  Example: file-name of "image_#.png" will generate image_1.png,
-image_2.png, etc.
+image_2.png, etc.  If you want to pad your number with zeros, ie 01 or 001, then insert ## or ###, respectively.
 
     You must also animate the camera correctly.   In frame 1, key the camera to rotation-only using the North settings, frame 2, the East settings, etc.
 

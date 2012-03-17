@@ -1,9 +1,9 @@
 # Cube-maps from Blender
-To see more general information about how Dagon works and what kind of files it expects, read elsewhere (fix later)
+To see more general information about how Dagon works and what kind of files it expects, read elsewhere.
 
-Blender is a popular open-source 3D modeling and animation program with surprisingly professional results.  We must assume here that the reader is already familiar with using Blender.
+Blender is a popular open-source 3D modeling and animation program with professional results.  We must assume here that the reader is already familiar with using Blender.
 
-Each 'node' in Dagon represents a view in the game.  The view can be either a single shot (usually called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
+Each 'node' in Dagon represents a view in the game.  The view can be either a single shot (often called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
 
 Panoramic images assume the viewer is at a particular location, and their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.  To correctly create those images for a seamless effect, the images must be rendered correctly.
 
@@ -33,15 +33,15 @@ directions, causing major seams.  (? fix in Blender)
 
 Because cube-faces are square, so must the render.  Set the render output so that x and y resolution are equal.
 Although many resolutions are supported in Dagon, it is generally safer to stick with image sizes that are a power
-of 2 (?).
+of 2.
 Typical resolutions are:
 
 * 1024 ..this will be adequate for lower image quality (a 'retro' look) but will run faster and be smaller
-on older computers.
+for older computers.
 
 * 2048 ..suitable for HD quality, although it may run slower on older machines and files are much bigger.
 
-* 4096 (?) ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
+* 4096 ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
 desired for players with powerful computers.
 
 ### Setup a camera
@@ -61,9 +61,9 @@ desired for players with powerful computers.
           Down:   0,0,0
 
 * Set the camera to each rotation and render the image, then save each image, using a suffix to indicate which face
-has been rendered.  (Dagon itself does not care what names are used.  The code will contain the file-names.)
+has been rendered.  Dagon itself does not care what names are used.  The coder will program the filenames anyway. Also note that Dagon has its own texture format that combines the six images into one file using a tool called KSconvert.
 
-* A more automated alternative is to use the animation feature of Blender. In the render panel of Blender, set the
+* A more automated alternative is to use the animation feature of Blender. In the Render panel of Blender, set the
 output path to the desired folder and file-name, but add a '#' in the file-name. This will cause the animation frame
 number to be inserted into the file-name.  Example: file-name of "image_#.png" will generate image_1.png,
 image_2.png, etc.  If you want to pad your number with zeros, ie 01 or 001, then insert ## or ###, respectively.

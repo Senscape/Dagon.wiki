@@ -18,7 +18,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 ### Creating Media for Dagon
 
 * [[How to make cube-maps from Blender]]
-* [[Converting and testing Video]]
+* [[Creating and Testing Video]]
 ### Roadmap
 
 * [[1.0]]

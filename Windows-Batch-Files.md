@@ -12,7 +12,7 @@ Getting started:
 
 4. Save the document, then rename the extension to ".bat".
 
-5. Download ffmpeg2theora.exe and put it in the folder c:\Windows\System32\.  This ensures Windows can find it.
+5. [Download](https://github.com/Senscape/Dagon/wiki/Converting-and-Testing-Video) ffmpeg2theora.exe and put it in the folder c:\Windows\System32\.  This ensures Windows can find it.
 
 Batch-file text:
 

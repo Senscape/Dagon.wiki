@@ -45,8 +45,9 @@ Batch-file text:
     title "Converting Video....output in same folder as input"
     :: yellow to indicate busy...
     color E0 
-    :: change -v in the next line to change quality.  Range is 0 to 10 for worst to best output. 
-    ffmpeg2theora  -v6 %1
+    :: change -v in the next line to change quality.  Range is 0 to 10 for worst to best output.
+    :: Note that higher quality will also force bigger file sizes.
+    ffmpeg2theora -v6 %1
     if errorlevel 1 goto abort
      :: green to indicate ok
     color A0 

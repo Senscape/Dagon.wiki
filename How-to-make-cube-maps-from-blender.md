@@ -15,8 +15,7 @@ Because the cube-map images must butt against each other without seam artifacts,
 
 * Be very careful with any post-render effect that uses effects like blurring, glow fx, or anything that uses an area to affect the image, because at the borders the effect should spill over onto another cube-face but
 won't because the compositor doesn't know about what lies past the image edge.  There are ways around this not
-covered here but tend to be messy.  Note that an effect done on one image to create a special effect (ie a glaring
-lantern) is ok _if_ the effect is contained away from any of the edges.  Sometimes only testing will tell...
+covered here but tend to be messy.  Note that an effect done on one image to create a special effect (ie adding glare to a lantern) is ok _if_ the effect is contained away from any of the edges.  Sometimes only testing will tell...
 
 * Post-render FX that are ok (if exactly repeated on all 6 cube images) are predictable pixel-level processes like
 changing color curves or gamma, or fine (pixel-level) noise.

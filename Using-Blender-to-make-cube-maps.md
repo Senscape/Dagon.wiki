@@ -1,4 +1,4 @@
-Blender is a popular open-source 3D modeling and animation program with professional results.  We must assume here that the reader is already familiar with using Blender.
+Blender is a popular open-source and free 3D modeling and animation program with professional results.  We must assume here that the reader is already familiar with using Blender.
 
 ### Setup the Blender Render Panel
 * Enter a resolution in the Render Panel and ensure the aspect ratio is set equal. (100:100)

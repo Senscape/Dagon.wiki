@@ -38,4 +38,3 @@ for older computers.
 * 4096 ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
 desired for players with powerful computers.
 
-[[Cube-maps from Blender]]

@@ -1,4 +1,4 @@
-## Use drag & drop to convert one video into Theora using FFMPEG2THEORA.
+## Use drag & drop to convert a video into Theora using FFMPEG2THEORA.
 
 With this batch file you can simply drop a video file onto the batch-file icon and conversion is automatic.  The output will have the same name with the file extension .ogv in the same directory as the source file.  Resolution and frame-rate are also preserved from the source file.
 

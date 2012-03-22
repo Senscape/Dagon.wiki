@@ -1,1 +1,0 @@
-Making Cubemaps from Blender

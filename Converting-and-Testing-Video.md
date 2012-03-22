@@ -1,4 +1,4 @@
-Video conversion and playing can be one of the most confusing tasks facing new developers.  
+Video conversion and playing can be the most confusing of tasks facing new developers.  
 Dagon only supports .ogv files currently.  This is the extension for video (with or without audio) from the OGG family.  
 What follows are steps to help convert from your original source videos and play the results.
 

@@ -23,9 +23,9 @@ normal maps and can depend on the direction of the camera. Bump maps can 'flip' 
 directions, causing major seams.
 
 
-### Setup the render
+### Cube-map size
 
-Because cube-faces are square, so must the render.  Set the render output so that x and y resolution are equal.
+Because cube-faces are square, so must the render.
 Although many resolutions are supported in Dagon, it is generally safer to stick with image sizes that are a power
 of 2.
 Typical resolutions are:
@@ -38,4 +38,8 @@ for older computers.
 * 4096 ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
 desired for players with powerful computers.
 
+***
+
 [[Using Blender to make cube maps]]
+
+***

@@ -7,7 +7,7 @@ What follows are steps to help convert from your original source videos and play
 _**FFMPEG2Theora**_  (Linux, Mac and Windows)  [download](http://v2v.cc/~j/ffmpeg2theora/index.html)
 
 The most flexible solution for converting your videos into the required .ogv format is created by the V2V org.  
-However, it is a commandline-only executable.  Life can be simplified (for Windows users at least) with the use of batch files.. [examples](https://github.com/Senscape/Dagon/wiki/Windows-Batch-Files)
+However, it is a commandline-only executable.  Life can be simplified (for Windows users at least) with the use of batch files. [[Windows Batch Files]]
 
 _**Miro Converter**_  (Mac and Windows)  [download](http://www.mirovideoconverter.com/)
 

@@ -43,3 +43,7 @@ desired for players with powerful computers.
 [[Using Blender to make cube maps]]
 
 ***
+
+[[Using Vue d'Esprit to make cube maps]]
+
+***

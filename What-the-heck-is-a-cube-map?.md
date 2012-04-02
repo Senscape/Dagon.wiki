@@ -33,7 +33,7 @@ Typical resolutions are:
 * 1024 ..this will be adequate for lower image quality (a 'retro' look) but will run faster and be smaller
 for older computers.
 
-* 2048 ..suitable for HD quality, although it may run slower on older machines and files are much bigger.
+* 2048 ..suitable for HD quality, although it may run slower on older machines and files are much bigger.  This is the default choice for most.
 
 * 4096 ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
 desired for players with powerful computers.

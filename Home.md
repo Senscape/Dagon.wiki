@@ -20,7 +20,8 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 * [[What the heck is a cube map?]]
 * [[Converting and Testing Video]]
 * [[Producing Good Quality Videos]]
-
+* [[Using Blender to make cube maps]]
+* [[Using Vue d'Esprit to make cube maps]]
 ### Roadmap
 
 * [[1.0]]

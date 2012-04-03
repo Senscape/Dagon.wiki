@@ -4,7 +4,7 @@ Blender is a popular open-source and free 3D modeling and animation program with
 * Enter a resolution in the Render Panel and ensure the aspect ratio is set equal. (100:100)
 
 ### Setup a camera
-* For Blender, the 'ground' will typically default +Z axis for up and +Y axis for 'north'.  This is a safe assumption unless your model is strange or you need an atypical (tilted) view.  The following settings are for a this normal view orientation.
+* For Blender, the 'ground' will typically default +Z axis for up and +Y axis for 'north'.  This is a safe assumption unless your model is strange or you need an atypical (tilted) view.  The following settings are for this normal view orientation.
 
 * Set the camera's field-of-view to 90 degrees exactly.
 
@@ -21,11 +21,11 @@ Blender is a popular open-source and free 3D modeling and animation program with
           Up:     180,0,0
           Down:   0,0,0
 
-* Set the camera to each rotation and render the image, then save each image, using a suffix to indicate which face
-has been rendered.  Dagon itself does not care what names are used.  The coder will program the filenames anyway. Also note that Dagon has its own texture format that combines the six images into one file using a tool called KSconvert.
+* Set the camera to each rotation and render the image, then save each image, using a 4-digit suffix to indicate which face has been rendered.  image0001 = N, image0002 = E, etc in the same order as describe above.
+These image files can be imported into the game code directly, or compressed into a special .tex file using the provided KSconvert tool.  This .tex file has extra compression for smaller size and faster loading.  It combines all the cube face images into one file for simpler file management.
 
 * A more automated alternative is to use the animation feature of Blender. In the Render panel of Blender, set the
-output path to the desired folder and file-name, but append a '#' into the file-name, ie 'filename#.ext'. This will cause the animation frame number to be added into the file-name. (ie file-name of "image_#.png" will generate image_1.png, image_2.png, etc.)
+output path to the desired folder and file-name, but append a '####' into the file-name, ie 'filename####.ext'. This will cause the animation frame number to be added into the file-name. (ie file-name of "image_####.png" will generate image_0001.png, image_0002.png, etc.)
 
     You must also animate the camera correctly.   In frame 1, key the camera to rotation-only using the North settings, frame 2, the East settings, etc.
 
@@ -33,4 +33,4 @@ output path to the desired folder and file-name, but append a '#' into the file-
 
     Set the animation range from 1 to 6.
 
-    Then just click 'animate' and all six cube faces will be rendered while you sleep!
+    Then just click 'animate' and all six cube faces will be rendered while you sleep and be automatically ready for direct import to the game. (or packing using the ksconvert tool)

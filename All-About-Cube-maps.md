@@ -40,6 +40,8 @@ desired for players with powerful computers.
 
 ### Making cube-maps in specific programs
 
-[[Using Blender to make cube maps]]
-[[Using Vue d'Esprit to make cube maps]]
-[[Using Thea to create cube maps]]
+* [[Using Blender to make cube maps]]
+
+* [[Using Vue d'Esprit to make cube maps]]
+
+* [[Using Thea to create cube maps]]

@@ -1,27 +1,27 @@
-Each 'node' in Dagon represents a view in the game.  The view can be either a single view (often called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
+Each 'node' in Dagon represents a view in the game.  The view can be either a single view (sometimes called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
 
-Panoramic images assume the viewer is at a particular location, and their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.  To correctly create those images for a seamless effect, the images must be rendered correctly.
+A panoramic image (or set of images) assumes the viewer is at a particular location. Their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.
 
 ![Cubemap Projection](https://github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
 
 ***
+***
 
-###  General issues to avoid (or not)
-Because the cube-map images must butt against each other without seam artifacts, a few rules must be observed.
+### Making Cube-maps
+First a scene is setup in some kind of modeling program.  Unlike normal renders, a panoramic render requires a scene to be modeled in _all_ directions as if it were a real place, not just a stage.
+Then the camera is rotated in six different directions and an image rendered.
+Those six images are then used by a panoramic player (Dagon in this instance but many VR players can use cube-maps) where the images are pasted together into one big panoramic backdrop and displayed in a way that allows the person to change what direction they are looking at.
 
-* Be very careful with any post-render effect that uses effects like blurring, glow fx, or anything that uses an area to affect the image, because at the borders the effect should spill over onto another cube-face but
-won't because the compositor doesn't know about what lies past the image edge.  There are ways around this not
-covered here but tend to be messy.  Note that an effect done on one image to create a special effect (ie adding glare to a lantern) is ok _if_ the effect is contained away from any of the edges.  Sometimes only testing will tell...
+###  The biggest 'gotcha' with cube-maps...seams!
+What to do if you see seams within your panoramic player.
 
-* Post-render FX that are ok (if exactly repeated on all 6 cube images) are predictable pixel-level processes like
-changing color curves or gamma, or fine (pixel-level) noise.
+* Be very careful applying post-render effects to individual cube-face images. Any process that affects an area and not just a single pixel (ie glare, glow, blur, DOF) will probably fail because at the border of the image the effect should spill over onto another cube-face.    Note that an effect done on one image to create a special effect (ie adding glare to a lantern) is ok _if_ the effect is contained away from any of the edges.  Sometimes only testing will tell...
 
-* Another property of 3D renderers that can cause an issue are the types of lighting.  'Global Illumination' type lighting, which can include 'ambient occlusion' and 'indirect lighting', sometimes ignore off-camera objects,
-causing subtle shifts in lighting that will be visible as seams.
+* A perfect rule of thumb to know whether a post-render effect is safe: "Is it possible to apply the effect on exactly one pixel without affecting any other pixels?"  If yes, you are good, use it without worries.  Examples include changing color, gamma, saturation, brightness, speckle-noise.  Just remember to apply the _exact_ same process to all 6 images.
 
-* Another common modeling technique that must be watched is the use of bump-maps.  Bump maps have less control than full
-normal maps and can depend on the direction of the camera. Bump maps can 'flip' arbitrarily for different camera
-directions, causing major seams.
+* Certain kinds of 'global' lighting can cause seam problems.  'Global' lighting describes lighting methods in renderers that simulate the light bouncing around between objects, the sky, etc.  It depends on the specific software and settings but sometimes the lighting calculations may depend on the direction of the camera, and since a cube-map has 6 different directions....
+
+* The use of bump-maps can cause issues in some software.  Bump maps have less control than full Normal maps and may arbitrarily 'flip' the bump direction depending on the camera direction.  If your cube face images have seams where a pattern in your image seems to invert along the seam, that is likely a bump-map problem.
 
 
 ### Cube-map size

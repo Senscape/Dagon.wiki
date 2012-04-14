@@ -17,7 +17,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 
 ### Creating Media for Dagon
 
-* [[What the heck is a cube map?]]
+* [[All About Cube maps]]
 * [[All About Video]]
 
 * [[Using Blender to make cube maps]]

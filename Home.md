@@ -20,10 +20,6 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 * [[All About Cube maps]]
 * [[All About Video]]
 
-* [[Using Blender to make cube maps]]
-* [[Using Vue d'Esprit to make cube maps]]
-* [[Using Thea to create cube faces]]
-
 ### Roadmap
 
 * [[1.0]]

@@ -4,7 +4,8 @@ Panoramic images assume the viewer is at a particular location, and their view c
 
 ![Cubemap Projection](https://github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
 
-## Steps
+***
+
 ###  General issues to avoid (or not)
 Because the cube-map images must butt against each other without seam artifacts, a few rules must be observed.
 

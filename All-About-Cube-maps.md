@@ -9,7 +9,7 @@ A panoramic image (or set of images) assumes the viewer is at a particular locat
 
 ### Making Cube-maps
 First a scene is setup in some kind of modeling program.  Unlike normal renders, a panoramic render requires a scene to be modeled in _all_ directions as if it were a real place, not just a stage.
-Then the camera is rotated in six different directions and an image rendered.
+Then the camera is rotated in six different directions and an image rendered for each direction.
 Those six images are then used by a panoramic player (Dagon in this instance but many VR players can use cube-maps) where the images are pasted together into one big panoramic backdrop and displayed in a way that allows the person to change what direction they are looking at.
 
 ###  The biggest 'gotcha' with cube-maps...seams!

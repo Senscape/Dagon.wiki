@@ -1,6 +1,6 @@
 ### Foreword
 
-For practical reasons, we have adopted OS X as our primary development platform, hence the reason why the project is organized according to the Xcode (the IDE distributed by Apple) standards. This also means that it's possibly the OS X port of Dagon gains features before other versions (see note regarding compatibility). However, this would always be transitory as the ultimate goal is that Dagon performs exactly the same across all supported devices.
+For practical reasons, we have adopted OS X as our primary development platform, hence the reason why the project is organized according to Xcode (the IDE distributed by Apple) standards. This also means that the OS X port of Dagon sometimes gains features before other versions do (see note regarding compatibility). However, this would always be transitory as the ultimate goal is that Dagon performs exactly the same across all supported devices.
 
 ### Folder Structure
 

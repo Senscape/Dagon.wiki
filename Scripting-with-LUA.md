@@ -28,10 +28,9 @@ _Example:_
 * Also, the Audio Class describes methods for the Audio Object:
  * Start playing the sound.  (‘start()’)
  * Stop playing the sound.  (‘stop()’)
- 
 * So a sequence of script to create an object and do things with it might look like this:
- * meandog = Audio()  --------------------{create the Audio object}
- * meandog:filename = “lowgrowl01.oga”----{give it a sound}
+ * meandog = Audio()  --------------------   {create the Audio object}
+ * meandog:filename = “lowgrowl01.oga”----   {give it a sound}
  * meandog:volume = 40 -------------------{set the initial loudness}
  * meandog:loop = true--------------------{set the playback to constantly looping}
  * meandog:start()------------------------{start playing the sound}
@@ -43,15 +42,17 @@ _Example:_
  * meandog:start()------------------------   {more nasty sound start playing}
  * bigscarydog = Audio()------------------   {create a second Audio object}
  * bigscarydog:filename = “creepywhine01.oga”-----      {add soundfile to second object}
- * bigscarydog:start()	{second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
+ * bigscarydog:start()	
+    {second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
 
 Note that like any function, methods may be designed to take parameters, and often it’s quicker when creating an object to set all the basic parameters up front, IF ALLOWED.
-* Examples:  
- {these are examples only and do not exactly describe the Audio object in Dagon.}
-	meandog = Audio(“lowgrowl01.oga”, false, 20, STOP)  
-	meandog:start({volume = 40, loop = true})
 
-The exact parameters and how to describe them is part of the documentation that follows.
+* Examples:  
+  {these are examples only and do not exactly describe the Audio object in Dagon.}
+ * meandog = Audio(“lowgrowl01.oga”, false, 20, STOP)  
+ * meandog:start({volume = 40, loop = true})
+
+The exact parameters and how to describe them is at[[Dagon Reference]].
 
  
 ## _Using Tables_

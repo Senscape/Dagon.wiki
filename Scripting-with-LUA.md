@@ -20,28 +20,28 @@ By design, the properties and methods inside an object are designed to work well
 
 _Example:_
 * We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described as properties:
- * The filename of the audio’s sound file.-----------------(‘filename’)
- * The volume of the audio when it’s playing.--------------(‘volume’)
- * Whether the object loops repeatedly when it’s playing.---(‘loop’)
- * Whether the object is currently playing or not.----------(‘isPlaying’)
+ * The filename of the audio’s sound file...................(‘filename’)
+ * The volume of the audio when it’s playing................(‘volume’)
+ * Whether the object loops repeatedly when it’s playing....(‘loop’)
+ * Whether the object is currently playing or not...........(‘isPlaying’)
 
 * Also, the Audio Class describes methods for the Audio Object:
- * Start playing the sound.----------(‘start()’)
- * Stop playing the sound.-----------(‘stop()’)
+ * Start playing the sound............(‘start()’)
+ * Stop playing the sound.............(‘stop()’)
 * So a sequence of script to create an object and do things with it might look like this:
- * meandog = Audio()  --------------------{create the Audio object}
- * meandog:filename = “lowgrowl01.oga”----{give it a sound}
- * meandog:volume = 40 -------------------{set the initial loudness}
- * meandog:loop = true--------------------{set the playback to constantly looping}
- * meandog:start()------------------------{start playing the sound}
- * stillgrowling = meandog:isPlaying------{stillgrowling will equal ‘true’}
- * meandog:volume = 75--------------------{changes to louder while playing)
- * meandog:stop()-------------------------{sound stops}
- * meandog:filename = “loudsnarl02.oga”---{change sound to something more nasty}
- * meandog:volume = 100-------------------{maximum loudness}
- * meandog:start()------------------------   {more nasty sound start playing}
- * bigscarydog = Audio()------------------   {create a second Audio object}
- * bigscarydog:filename = “creepywhine01.oga”-----{add soundfile to second object}
+ * meandog = Audio()  ....................{create the Audio object}
+ * meandog:filename = “lowgrowl01.oga”....{give it a sound}
+ * meandog:volume = 40 ...................{set the initial loudness}
+ * meandog:loop = true....................{set the playback to constantly looping}
+ * meandog:start()........................{start playing the sound}
+ * stillgrowling = meandog:isPlaying......{stillgrowling will equal ‘true’}
+ * meandog:volume = 75....................{changes to louder while playing)
+ * meandog:stop().........................{sound stops}
+ * meandog:filename = “loudsnarl02.oga”...{change sound to something more nasty}
+ * meandog:volume = 100...................{maximum loudness}
+ * meandog:start()........................{more nasty sound start playing}
+ * bigscarydog = Audio()..................{create a second Audio object}
+ * bigscarydog:filename = “creepywhine01.oga”.....{add soundfile to second object}
  * bigscarydog:start()	
     {second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
 

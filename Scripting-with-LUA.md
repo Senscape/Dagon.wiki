@@ -1,6 +1,6 @@
 ### Highlights of the language used for scripting, LUA
 
-**Using Objects**
+## _Using Objects_
 
 _**In LUA there are Classes and there are Objects.**_
 
@@ -35,25 +35,25 @@ _Example:_
  * meandog:volume = 40				{set the initial loudness}
  * meandog:loop = true				{set the playback to constantly looping}
  * meandog:start()				{start playing the sound}
-stillgrowling = meandog:isPlaying     		{stillgrowling will equal ‘true’}
-meandog:volume = 75            			{changes to louder while playing)
-meandog:stop() 				{sound stops}
-meandog:filename = “loudsnarl02.oga”	{change sound to something more nasty}		meandog:volume = 100				{maximum loudness}
-meandog:start()				{more nasty sound start playing}
-bigscarydog = Audio()				{create a second Audio object}
-bigscarydog:filename = “creepywhine01.oga”	{add soundfile to second object}
-bigscarydog:start()	{second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
+ * stillgrowling = meandog:isPlaying     		{stillgrowling will equal ‘true’}
+ * meandog:volume = 75            			{changes to louder while playing)
+ * meandog:stop() 				{sound stops}
+ * meandog:filename = “loudsnarl02.oga”	{change sound to something more nasty}		meandog:volume = 100				{maximum loudness}
+ * meandog:start()				{more nasty sound start playing}
+ * bigscarydog = Audio()				{create a second Audio object}
+ * bigscarydog:filename = “creepywhine01.oga”	{add soundfile to second object}
+ * bigscarydog:start()	{second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
 
 Note that like any function, methods may be designed to take parameters, and often it’s quicker when creating an object to set all the basic parameters up front, IF ALLOWED.
-Examples:  
+* Examples:  
  {these are examples only and do not exactly describe the Audio object in Dagon.}
-	meandog = Audio(“lowgrowl01.oga”, false, 20, STOP)
+	meandog = Audio(“lowgrowl01.oga”, false, 20, STOP)  
 	meandog:start({volume = 40, loop = true})
 
 The exact parameters and how to describe them is part of the documentation that follows.
 
  
-Using Tables
+## _Using Tables_
 Another powerful and common element of LUA is the Table.  A table in its simplest form is like a list or array.  When a table is explicitly described, it is always surrounded by brackets. { }
 		Examples:
 		To create an empty table and assign it to the variable ‘Emptylist’:

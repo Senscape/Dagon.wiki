@@ -1,6 +1,6 @@
 ### Highlights of the language used for scripting, LUA
 
-## _Using Objects_
+## Using Objects
 
 _**In LUA there are Classes and there are Objects.**_
 
@@ -56,7 +56,7 @@ Note that like any function, methods may be designed to take parameters, and oft
 The exact parameters and how to describe them is at [[Command Reference]].
 
  
-## _Using Tables_
+## Using Tables
 Another powerful and common element of LUA is the Table.  Unlike the ways of yesteryear, LUA doesn't need different ways of describing different groups of data like structures or arrays.  Virtually anything can be done with a table.
 A table in its simplest form is _like_ an array.  When a table is explicitly described, it is always surrounded by brackets. { }  
 

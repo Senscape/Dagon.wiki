@@ -1,6 +1,6 @@
 ### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
 
-![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.png)
+![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
 
 Dagon Structure
 

@@ -12,20 +12,20 @@ When an Object is created, it uses its Class to describe how it is built.  Many 
 _Example:_
 
 * One kind of Class is called Audio.   An Audio Class describes an object that deals with sound.  
-A function that creates an audio object, for example ‘Audio()’, returns that audio object and it must usually be saved to a variable so that the object can be used, so if ‘meandog’ is a variable, then ‘meandog = Audio()’ creates an Audio object, then assigns it to the variable ‘meandog’.
-* The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, Objects are usually nested.
+A function that creates an audio object, for example ‘Audio()’, returns that audio object and it must usually be saved to a variable so that the object can be used, so if ‘meandog’ is a variable, then ‘meandog = Audio()’ creates an Audio object, then assigns it to the variable ‘meandog’.  Later 'meandog' is used to do things with that object.
+* The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, objects can (and usually are) nested.
 * The proper name for variables and constants inside an object are called ‘properties’.   The proper name for functions inside an object are called ‘methods’.
 
 By design, the properties and methods inside an object are designed to work well with each other, which makes sense.  Reading and writing the properties or calling the methods within an object are how one typically treats with that object.
 
 _Example:_
-* We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described as properties:
+* We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described in **properties**:
  * The filename of the audio’s sound file...................(‘filename’)
  * The volume of the audio when it’s playing................(‘volume’)
  * Whether the object loops repeatedly when it’s playing....(‘loop’)
  * Whether the object is currently playing or not...........(‘isPlaying’)
 
-* Also, the Audio Class describes methods for the Audio Object:
+* Also, the Audio Class describes **methods** for the Audio Object:
  * Start playing the sound............(‘start()’)
  * Stop playing the sound.............(‘stop()’)
  * Get the amount played so far.......('getPercent()')
@@ -58,32 +58,51 @@ The exact parameters and how to describe them is at [[Command Reference]].
  
 ## _Using Tables_
 Another powerful and common element of LUA is the Table.  Unlike the ways of yesteryear, LUA doesn't need different ways of describing different groups of data like structures or arrays.  Virtually anything can be done with a table.
-A table in its simplest form is like a list or array.  When a table is explicitly described, it is always surrounded by brackets. { }  
+A table in its simplest form is _like_ an array.  When a table is explicitly described, it is always surrounded by brackets. { }  
 
 _Examples:_
 * To create an empty table and assign it to the variable ‘Emptylist’:  
   Emptylist = {}
 * To create a table and fill it with constant numbers:  
-  _Booksizes = {10,5,3,7}_  ...........Note that tables do not have to be in any order.
+  Booksizes = {10,5,3,7} 
+  * to read one of those values: value = Booksizes[2] results in value = 5.
+  * to write one of those values: Booksizes[2] = 100  
 * To create a table and fill it with text string constants:  
   Booktypes = {‘paperback’, ‘novel’, ‘ebook’}
-* To create a table with integer variables:...(one assigned a value, the other left empty)  
-  BookCnt = {NumberOfReads = 5, NumberOfCheckOuts}
-* To create a complex table with everything:  
-  Books = {Booksizes, Booktypes,BookCnt}  
-  This shows that a table can be a collection of anything, in any dimension.
+* To create a complex table with with different types:  
+  Books = {Booksizes, Booktypes}
+ * to read a single value: gimme = Books[2][3] will set gimme to the string value 'ebook'.
+  This shows that a table can be a collection of anything, like a Super Array. Tables inside tables give extra dimensions, like a 2-dimensional array (or more), but the 'row's and 'column's can contain different kinds of information AND individual they don't even have to match in length.  Very versatile! 
+
+_**But it get's even better!**_
 * To create an 'associative' table  
-  BookDetails = {[weightinlbs] = 5, [title] = "King James", [withDustJacket] = false}  
-  Unlike the simple tables earlier, each location has a _'key' = 'value'_ entry.  The key is used to describe the location in the table, and the 'value' is the value at that location.  Because each location in the table has a name rather than a number, it can be retrieved from the table using the name.  Don't get confused, but those keys and values can be type of variable (or constant) and they don't even have to match each other.  Unlike the rest of programming, that equals sign is used only to associate the pair, not assign the value to the key like one might assume.
+  _BookDetails = {[weightinlbs] = 5, [title] = "King James", [withDustJacket] = false}_  
+  Unlike the simple tables earlier, each location has a _'key' = 'value'_ entry.  
+  The key is used to describe the location in the table, and the 'value' is the value at that location.  
+  Because each location in the table has a name rather than a number, it can be retrieved from the table using the name.  
+  Don't get confused, but those keys and values can be any type of variable (or constant) and they don't even have to match each other.  Unlike the rest of programming, that equals sign is used only to associate the pair, not assign the value to the key like one might assume.  
+  To read a value: _gimme = BookDetails.title_  
+  To change a value: _BookDetails.title = "Werner Herzog's Interpretation"_  
+  To add a new pair to the table:   _BookDetails.tearstains = true_  ... adds a new _[tearstains] = true_ pair  
+  To remove a key and it's value from the table: _BookDetails.weightinlbs = nil_  
+
+***
+
+BTW, ALL tables are associative, but when we create a table like {'a','b','c'}, these are all values automatically assigned to automatically-created keys with the names 1,2,3, etc.  It makes using tables like they are arrays much simpler. You can still grab a value from an associative table by the table[x] notation, which just counts key/value pairs x times and gets the value at that location. But that could get very confusing.  And of course associative and simple tables can mixed it up!
 
 This is only the tip of the iceberg with respect to tables.  
-Unlike arrays, they can be reordered, they can be searched to find one value associated with another value to make ‘dictionaries’, etc.  The full scope is way beyond this document but simpler tables are used throughout Dagon to:  
+The full scope is way beyond this intro but tables are used throughout Dagon to:  
 * Pass a list of options to a function  
-  i.e. Audio({loop = true, vol = 0}).....loop is a key, and it's value is the boolean constant true  
-  -in LUA, this is two values being passed. Because the table is an associative one, you can just pick what keys you want from the table and assign the allow values for that particular key. You can pick 0 or more pairs to send.  Any keys not assigned from the documented table will take on a default value defined inside the object when it was created.
+  i.e. Audio({loop = true, vol = 0}).....loop is a key, and its value is the boolean constant true  
+  -in LUA, this is two values being passed. Because the table is an associative one, you can just pick what keys you want from the table and assign the allowed values for that particular key. You can pick 0 or more pairs to send.  Any keys not assigned from the documented table will take on a default value defined inside the object when it was created.
  
-* Describe a limited list of choices  
-  Bookstates = {open = 1, closed = 2, opening = 3, closing = 4}  
+* Describe a limited set of states  
+  Bookstates = {open, closed, opening, closing}  
   Directions = {N,S,E,W}
+* Describe an (associative) set of options  
+  basketball options = {[inflated] = true, [used] = false, [clean] = true}
+
+
+That is all for now, I'm tabling this primer until it's reviewed. :)
 
 	

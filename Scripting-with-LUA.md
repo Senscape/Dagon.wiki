@@ -66,19 +66,21 @@ _Examples:_
   _Booksizes = {10,5,3,7}_  ...........Note that tables do not have to be in any order.
 * To create a table and fill it with text string constants:  
   Booktypes = {‘paperback’, ‘novel’, ‘ebook’}
-* To create a table with integer variables:  (one assigned a value, the other left empty)
+* To create a table with integer variables:...(one assigned a value, the other left empty)  
   BookCnt = {NumberOfReads = 5, NumberOfCheckOuts}
 * To create a complex table with everything:  
   Books = {Booksizes, Booktypes,BookCnt}  
   This shows that a table can be a collection of anything, in any dimension.
+* To create an 'associative' table  
+  BookDetails = {[weightinlbs] = 5, [title] = "King James", [withDustJacket] = false}  
+  Unlike the simple tables earlier, each location has a _'key' = 'value'_ entry.  The key is used to describe the location in the table, and the 'value' is the value at that location.  Because each location in the table has a name rather than a number, it can be retrieved from the table using the name.  Don't get confused, but those keys and values can be type of variable (or constant) and they don't even have to match each other.  Unlike the rest of programming, that equals sign is used only to associate the pair, not assign the value to the key like one might assume.
 
 This is only the tip of the iceberg with respect to tables.  
 Unlike arrays, they can be reordered, they can be searched to find one value associated with another value to make ‘dictionaries’, etc.  The full scope is way beyond this document but simpler tables are used throughout Dagon to:  
 * Pass a list of options to a function  
-  i.e. Audio({loop = true, vol = 0})  
-.............or  
-  choices  = {loop = true, vol = 0}  
-  myobject = Audio(choices)  
+  i.e. Audio({loop = true, vol = 0}).....loop is a key, and it's value is the boolean constant true  
+  -in LUA, this is two values being passed. Because the table is an associative one, you can just pick what keys you want from the table and assign the allow values for that particular key. You can pick 0 or more pairs to send.  Any keys not assigned from the documented table will take on a default value defined inside the object when it was created.
+ 
 * Describe a limited list of choices  
   Bookstates = {open = 1, closed = 2, opening = 3, closing = 4}  
   Directions = {N,S,E,W}

@@ -72,9 +72,9 @@ _Examples:_
 * To create a complex table with with different types:  
   Books = {Booksizes, Booktypes}
  * to read a single value: gimme = Books[2][3] will set gimme to the string value 'ebook'.
-  This shows that a table can be a collection of anything, like a Super Array. Tables inside tables give extra dimensions, like a 2-dimensional array (or more), but the 'row's and 'column's can contain different kinds of information AND individual they don't even have to match in length.  Very versatile! 
+  This shows that a table can be a collection of anything, like a Super Array. Tables inside tables give extra dimensions, like a 2-dimensional array (or more), but the so-called 'row's and 'column's can contain different kinds of information AND they don't even have to match in length.  Very versatile! 
 
-_**But it get's even better!**_
+_**But it gets even better!**_
 * To create an 'associative' table  
   _BookDetails = {[weightinlbs] = 5, [title] = "King James", [withDustJacket] = false}_  
   Unlike the simple tables earlier, each location has a _'key' = 'value'_ entry.  

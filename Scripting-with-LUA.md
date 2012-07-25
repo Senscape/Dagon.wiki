@@ -17,15 +17,17 @@ A function that creates an audio object, for example ‘Audio()’, returns that
 * The proper name for variables and constants inside an object are called ‘properties’.   The proper name for functions inside an object are called ‘methods’.
 
 By design, the properties and methods inside an object are designed to work well with each other, which makes sense.  Reading and writing the properties or calling the methods within an object are how one typically treats with that object.
-Example:
-We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described as properties:
--The filename of the audio’s sound file.   (‘filename’)
--The volume of the audio when it’s playing.  (‘volume’)
--Whether the object loops repeatedly when it’s playing. (‘loop’)
--Whether the object is currently playing or not.  (‘isPlaying’)
+
+_Example:_
+
+* We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described as properties:
+The filename of the audio’s sound file.   (‘filename’)
+The volume of the audio when it’s playing.  (‘volume’)
+Whether the object loops repeatedly when it’s playing. (‘loop’)
+Whether the object is currently playing or not.  (‘isPlaying’)
 Also, the Audio Class describes methods for the Audio Object:
--Start playing the sound.  (‘start()’)
--Stop playing the sound.  (‘stop()’)
+Start playing the sound.  (‘start()’)
+Stop playing the sound.  (‘stop()’)
  
 So a sequence of script to create an object and do things with it might look like this:
 meandog = Audio()				{create the Audio object}

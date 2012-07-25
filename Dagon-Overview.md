@@ -1,6 +1,6 @@
 ### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
 
-
+![Cubemap Projection](https://github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
 Dagon Structure
 
 The Enviroment

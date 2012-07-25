@@ -19,22 +19,22 @@ A function that creates an audio object, for example ‘Audio()’, returns that
 By design, the properties and methods inside an object are designed to work well with each other, which makes sense.  Reading and writing the properties or calling the methods within an object are how one typically treats with that object.
 
 _Example:_
-
 * We’ve created an audio object referred to by ‘meandog’.  The Class of the audio object allows certain things to be described as properties:
-* * The filename of the audio’s sound file.   (‘filename’)
-* * The volume of the audio when it’s playing.  (‘volume’)
-* * Whether the object loops repeatedly when it’s playing. (‘loop’)
-* * Whether the object is currently playing or not.  (‘isPlaying’)
+ * The filename of the audio’s sound file.   (‘filename’)
+ * The volume of the audio when it’s playing.  (‘volume’)
+ * Whether the object loops repeatedly when it’s playing. (‘loop’)
+ * Whether the object is currently playing or not.  (‘isPlaying’)
+
 * Also, the Audio Class describes methods for the Audio Object:
-* * Start playing the sound.  (‘start()’)
-* * Stop playing the sound.  (‘stop()’)
+ * Start playing the sound.  (‘start()’)
+ * Stop playing the sound.  (‘stop()’)
  
-So a sequence of script to create an object and do things with it might look like this:
-meandog = Audio()				{create the Audio object}
-meandog:filename = “lowgrowl01.oga”		{give it a sound}
-meandog:volume = 40				{set the initial loudness}
-meandog:loop = true				{set the playback to constantly looping}
-meandog:start()				{start playing the sound}
+* So a sequence of script to create an object and do things with it might look like this:
+ *meandog = Audio()				{create the Audio object}
+ *meandog:filename = “lowgrowl01.oga”		{give it a sound}
+ *meandog:volume = 40				{set the initial loudness}
+ *meandog:loop = true				{set the playback to constantly looping}
+ *meandog:start()				{start playing the sound}
 stillgrowling = meandog:isPlaying     		{stillgrowling will equal ‘true’}
 meandog:volume = 75            			{changes to louder while playing)
 meandog:stop() 				{sound stops}

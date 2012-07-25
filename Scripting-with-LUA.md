@@ -1,4 +1,4 @@
-**### Highlights of the language used for scripting, LUA.**
+### Highlights of the language used for scripting, LUA
 
 **Using Objects**
 
@@ -10,12 +10,11 @@ The Dagon engine has built in a suite of Classes that are useful for writing a g
 When an Object is created, it uses its Class to describe how it is built.  Many objects can be created from the same Class, and each object can hold different values of the same kind of information.
 
 _Example:_
+
 * One kind of Class is called Audio.   An Audio Class describes an object that deals with sound.  
 A function that creates an audio object, for example ‘Audio()’, returns that audio object and it must usually be saved to a variable so that the object can be used, so if ‘meandog’ is a variable, then ‘meandog = Audio()’ creates an Audio object, then assigns it to the variable ‘meandog’.
-
-The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, Objects are usually nested.
-
-The proper name for variables and constants inside an object are called ‘properties’.   The proper name for functions inside an object are called ‘methods’.
+* The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, Objects are usually nested.
+* The proper name for variables and constants inside an object are called ‘properties’.   The proper name for functions inside an object are called ‘methods’.
 
 By design, the properties and methods inside an object are designed to work well with each other, which makes sense.  Reading and writing the properties or calling the methods within an object are how one typically treats with that object.
 Example:

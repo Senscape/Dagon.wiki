@@ -66,7 +66,7 @@ _Examples:_
 * To create a table and fill it with constant numbers:  
   Booksizes = {10,5,3,7} 
   * to read one of those values: value = Booksizes[2] results in value = 5.
-  * to write one of those values: Booksizes[2] = 100  
+  * to change one of those values: Booksizes[2] = 100  
 * To create a table and fill it with text string constants:  
   Booktypes = {‘paperback’, ‘novel’, ‘ebook’}
 * To create a complex table with with different types:  

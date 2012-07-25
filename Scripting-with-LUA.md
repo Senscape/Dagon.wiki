@@ -62,24 +62,24 @@ _Examples:_
 * To create an empty table and assign it to the variable ‘Emptylist’:  
   Emptylist = {}
 * To create a table and fill it with constant numbers:  
-  Booksizes = {10,5,3,7}  ...........Note that tables do not have to be in any order.
+  _Booksizes = {10,5,3,7}_  ...........Note that tables do not have to be in any order.
 * To create a table and fill it with text string constants:  
   Booktypes = {‘paperback’, ‘novel’, ‘ebook’}
 * To create a table with integer variables:  (one assigned a value, the other left empty)
-BookCnt = {NumberOfReads = 5, NumberOfCheckOuts}
+  BookCnt = {NumberOfReads = 5, NumberOfCheckOuts}
 * To create a complex table with everything:  
   Books = {Booksizes, Booktypes,BookCnt}  
   This shows that a table can be a collection of anything, in any dimension.
 
 This is only the tip of the iceberg with respect to tables.  
 Unlike arrays, they can be reordered, they can be searched to find one value associated with another value to make ‘dictionaries’, etc.  The full scope is way beyond this document but simpler tables are used throughout Dagon to:  
-Pass a list of options to a function  
-i.e. Audio({loop = true, vol = 0})  
+* Pass a list of options to a function  
+  i.e. Audio({loop = true, vol = 0})  
 .............or  
-choices  = {loop = true, vol = 0}  
-myobject = Audio(choices)  
-Describe a limited list of choices 
-Bookstates = {open = 1, closed = 2, opening = 3, closing = 4}
-Directions = {N,S,E,W}
+  choices  = {loop = true, vol = 0}  
+  myobject = Audio(choices)  
+* Describe a limited list of choices  
+  Bookstates = {open = 1, closed = 2, opening = 3, closing = 4}  
+  Directions = {N,S,E,W}
 
 	

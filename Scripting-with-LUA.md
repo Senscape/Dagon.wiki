@@ -11,7 +11,7 @@ When an Object is created, it uses its Class to describe how it is built.  Many 
 
 _Example:_
 
-* One kind of Class is called Audio.   An Audio Class describes an object that deals with sound.  
+* One kind of Class in Dagon is called the Audio Class.   The Audio Class describes an object that deals with sound.  
 A function that creates an audio object, for example ‘Audio()’, returns that audio object and it must usually be saved to a variable so that the object can be used, so if ‘meandog’ is a variable, then ‘meandog = Audio()’ creates an Audio object, then assigns it to the variable ‘meandog’.  Later 'meandog' is used to do things with that object.
 * The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, objects can (and usually are) nested.
 * The proper name for variables and constants inside an object are called ‘properties’.   The proper name for functions inside an object are called ‘methods’.

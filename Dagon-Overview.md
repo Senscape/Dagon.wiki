@@ -1,6 +1,7 @@
 ### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
 
-![Cubemap Projection](https://github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
+![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.png)
+
 Dagon Structure
 
 The Enviroment

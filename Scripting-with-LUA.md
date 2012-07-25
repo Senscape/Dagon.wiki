@@ -30,11 +30,11 @@ _Example:_
  * Stop playing the sound.  (‘stop()’)
  
 * So a sequence of script to create an object and do things with it might look like this:
- *meandog = Audio()				{create the Audio object}
- *meandog:filename = “lowgrowl01.oga”		{give it a sound}
- *meandog:volume = 40				{set the initial loudness}
- *meandog:loop = true				{set the playback to constantly looping}
- *meandog:start()				{start playing the sound}
+ * meandog = Audio()				{create the Audio object}
+ * meandog:filename = “lowgrowl01.oga”		{give it a sound}
+ * meandog:volume = 40				{set the initial loudness}
+ * meandog:loop = true				{set the playback to constantly looping}
+ * meandog:start()				{start playing the sound}
 stillgrowling = meandog:isPlaying     		{stillgrowling will equal ‘true’}
 meandog:volume = 75            			{changes to louder while playing)
 meandog:stop() 				{sound stops}

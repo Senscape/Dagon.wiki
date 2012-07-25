@@ -57,8 +57,9 @@ The exact parameters and how to describe them is at [[Command Reference]].
 
  
 ## _Using Tables_
-Another powerful and common element of LUA is the Table.  
-A table in its simplest form is like a list or array.  When a table is explicitly described, it is always surrounded by brackets. { }
+Another powerful and common element of LUA is the Table.  Unlike the ways of yesteryear, LUA doesn't need different ways of describing different groups of data like structures or arrays.  Virtually anything can be done with a table.
+A table in its simplest form is like a list or array.  When a table is explicitly described, it is always surrounded by brackets. { }  
+
 _Examples:_
 * To create an empty table and assign it to the variable ‘Emptylist’:  
   Emptylist = {}

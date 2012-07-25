@@ -41,7 +41,7 @@ _Example:_
  * meandog:volume = 100-------------------{maximum loudness}
  * meandog:start()------------------------   {more nasty sound start playing}
  * bigscarydog = Audio()------------------   {create a second Audio object}
- * bigscarydog:filename = “creepywhine01.oga”-----      {add soundfile to second object}
+ * bigscarydog:filename = “creepywhine01.oga”-----{add soundfile to second object}
  * bigscarydog:start()	
     {second object starts playing while first is still playing. Since volume and loop weren’t set they must be using the default settings inside the object}	
 
@@ -52,7 +52,7 @@ Note that like any function, methods may be designed to take parameters, and oft
  * meandog = Audio(“lowgrowl01.oga”, false, 20, STOP)  
  * meandog:start({volume = 40, loop = true})
 
-The exact parameters and how to describe them is at[[Dagon Reference]].
+The exact parameters and how to describe them is at [[Command Reference]].
 
  
 ## _Using Tables_

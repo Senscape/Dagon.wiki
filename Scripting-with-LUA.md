@@ -1,14 +1,16 @@
-Highlights of the language used for scripting, LUA.
+**### Highlights of the language used for scripting, LUA.**
 
-Using Objects
+**Using Objects**
 
-	In LUA there are Classes and there are Objects.
+_**In LUA there are Classes and there are Objects.**_
+
 A Class is like a template.  The template describes what kind of information can be stored.
 The Dagon engine has built in a suite of Classes that are useful for writing a game.  Each Class serves a different purpose.  That is all you need to know about Classes as they are generally not used in a script.  But when you want to know EVERYTHING about what you can do with an object, you often must read up on the Class somewhere.  For Dagon though, it’s all in the following documentation.
 
 When an Object is created, it uses its Class to describe how it is built.  Many objects can be created from the same Class, and each object can hold different values of the same kind of information.
-Example:
-One kind of Class is called Audio.   An Audio Class describes an object that deals with sound.  
+
+_Example:_
+* One kind of Class is called Audio.   An Audio Class describes an object that deals with sound.  
 A function that creates an audio object, for example ‘Audio()’, returns that audio object and it must usually be saved to a variable so that the object can be used, so if ‘meandog’ is a variable, then ‘meandog = Audio()’ creates an Audio object, then assigns it to the variable ‘meandog’.
 
 The information in Objects can be variables, constants and/or functions.  Those can themselves be objects of various kinds, or in other words, Objects are usually nested.

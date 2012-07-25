@@ -1,3 +1,5 @@
+## This page is still in edit and is not supposed to be readable.  It's much more readable right now in edit mode :)
+
 Object List – Specific to the Dagon Engine
 •	General to all Objects
 o	object:setFadeLevel(??)

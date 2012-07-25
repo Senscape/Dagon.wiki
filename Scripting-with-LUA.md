@@ -28,6 +28,7 @@ _Example:_
 * Also, the Audio Class describes methods for the Audio Object:
  * Start playing the sound............(‘start()’)
  * Stop playing the sound.............(‘stop()’)
+ * Get the amount played so far.......('getPercent()')
 * So a sequence of script to create an object and do things with it might look like this:
  * meandog = Audio()  ....................{create the Audio object}
  * meandog:filename = “lowgrowl01.oga”....{give it a sound}

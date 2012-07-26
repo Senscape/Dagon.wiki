@@ -62,7 +62,7 @@ For dialogue, thoughts, reminders, or any kind of need to display text, there is
 
 To bring it all together, here is an illustration of how the various elements are related:
 
-![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
+![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/NestingOfLocations.jpg)
 
 This illustration describes how the various graphical elements are stacked up according to how they are seen:
 
@@ -80,5 +80,3 @@ Repetitive sounds can be triggered by Dagon timers or more sophisticated forms o
 Music sounds can be triggered manually in the script, often in layers that can fade in or out as the scene requires.
 Buttons can be assigned a sound that can be used as a default click if it ‘looks’ like a button in the screen rendering.
 Multiple audio objects can be started and stopped, or forced to synchronize.
-
-![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)

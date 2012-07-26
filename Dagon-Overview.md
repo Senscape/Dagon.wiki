@@ -85,6 +85,7 @@ Audio is always brought into the script as an 'Audio object'.
 
 Details of how audio is used in specific situations is fully described in the relevant sections later.
 
-## Timer
+## Timers
 Without control over time, a game would be totally lax and only react to the player, never taking action on its own.  No spontaneous sounds, no way for the game to bring a real-time dimension to the experience.
 More later....
+

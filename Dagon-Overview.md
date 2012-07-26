@@ -13,11 +13,15 @@ _Rooms->Nodes->Zooms->Spots_
 
   * Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
 
-* **Spots** are very flexible and powerful.  Without spots a game would at most just be a virtual tour of a static place, moving from one node to another.  One or more spots are described as arbitrary shapes located inside the visual display of a Node.  Each spot can be assigned an image, a video, a response to being clicked on or hovered over by the mouse, or timers for spontaneous events.
- * Spots can be give an action when clicked.  There are some pre-built actions, or custom script can be called.  
+* **Spots** are very flexible and powerful.  Without spots a game would at most be nothing but a virtual tour of a static place, moving from one place to another.  
+A Spot is a region in the virtual display of the node that has an arbitrary shape to define a clickable-space.  
+A node can have an many spots are desired.  
+Spots roll-up a variety of things the designer might want to do with specific region of the virtual background.
+ * Spots have a clickable zone, with an arbitrary shape described by a closed outline of connected lines.
+ * Spots can be given an action when clicked.  There are some pre-built actions, or custom script can be called.  
  * Spots can be used to change small areas (a static image) of the node background during game play.  
- * Spots can be used to animate small areas (an mini-video) of the node background during game play.  
- * Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono and are always converted to in Dagon so that it can pan the sound around with the view.  
+ * Spots can be used to animate small areas (a mini-video) of the node background during game play.  
+ * Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono so that Dagon can pan it from speaker to speaker in sync with the view direction. 
  * Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.  
 
 ## 2D Screen Graphics  

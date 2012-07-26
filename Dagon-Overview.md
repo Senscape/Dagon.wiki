@@ -1,33 +1,32 @@
 ### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
 
 ![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
-![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)
+
 
 Dagon Structure
 
-The Enviroment
+## The Enviroment
 Dagon is for creating adventure games, and those can often be thought of as a collection of places to move between.
 From a certain perspective, there is a nesting of places in Dagon from largest to smallest:
-		Rooms
-			Nodes
-				Zooms
-					Spots
-Rooms contain the largest regions and have the least description.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
+Rooms->Nodes->Zooms->Spots
 
-Nodes are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
+**### Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
 
-Zooms are a special category in Dagon.  They are the 2D equivalent of a Node.  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to ‘zoom’ in statically on a detail image in a node, although it’s possible to describe a game that navigates directly from one Zoom to another to mimic an old-fashioned point&click style game with no panoramic viewing at all.
+**### Nodes** are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
 
-Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
+**### Zooms** are a special category in Dagon.  They are the 2D equivalent of a Node.  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to ‘zoom’ in statically on a detail image in a node, although it’s possible to describe a game that navigates directly from one Zoom to another to mimic an old-fashioned point&click style game with no panoramic viewing at all.
 
-Spots are very flexible and powerful.  Without spots a game would just be a virtual tour of a static place, moving from one node to another.  One or more spots are described as arbitrary shapes located inside the visual display of a Node.  Each spot can be assigned an image, a video, a response to being clicked on or hovered over by the mouse, or timers for spontaneous events.  
-Spots can be used to change small areas of the node background during game play.
-Spots can be used to animate small areas of the node background during game play.
-Spots can be used to locate a sound that moves with a panoramic node direction.
-They can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.
+* Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
+
+**### Spots** are very flexible and powerful.  Without spots a game would at most just be a virtual tour of a static place, moving from one node to another.  One or more spots are described as arbitrary shapes located inside the visual display of a Node.  Each spot can be assigned an image, a video, a response to being clicked on or hovered over by the mouse, or timers for spontaneous events.
+* Spots can be give an action when clicked.  There are some pre-built actions, or custom script can be called.  
+* Spots can be used to change small areas (a static image) of the node background during game play.  
+* Spots can be used to animate small areas (an mini-video) of the node background during game play.  
+* Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono and are always converted to in Dagon so that it can pan the sound around with the view.  
+* Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.
 
  
-2D Screen Graphics
+## 2D Screen Graphics
 The second main graphical element of Dagon is 2D screen graphics.  These are used to overlay flat elements that stick with the screen and do not move with the environment.  They can also be visualized as a hierarchy of elements, though not as complicated as the environment graphics.
 	Overlays
 		Images
@@ -78,3 +77,5 @@ Repetitive sounds can be triggered by Dagon timers or more sophisticated forms o
 Music sounds can be triggered manually in the script, often in layers that can fade in or out as the scene requires.
 Buttons can be assigned a sound that can be used as a default click if it ‘looks’ like a button in the screen rendering.
 Multiple audio objects can be started and stopped, or forced to synchronize.
+
+![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)

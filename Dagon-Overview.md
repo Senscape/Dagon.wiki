@@ -1,63 +1,62 @@
 ### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
 
-![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
+# Dagon Structure
 
-
-Dagon Structure
-
-## The Enviroment
+## **The Enviroment**
 Dagon is for creating adventure games, and those can often be thought of as a collection of places to move between.
-From a certain perspective, there is a nesting of places in Dagon from largest to smallest:
-Rooms->Nodes->Zooms->Spots
+From a certain perspective, there is a nesting of places in Dagon from largest to smallest:  
 
-**### Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
+_Rooms->Nodes->Zooms->Spots_  
+* **Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
 
-**### Nodes** are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
+* **Nodes** are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
 
-**### Zooms** are a special category in Dagon.  They are the 2D equivalent of a Node.  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to ‘zoom’ in statically on a detail image in a node, although it’s possible to describe a game that navigates directly from one Zoom to another to mimic an old-fashioned point&click style game with no panoramic viewing at all.
+* **Zooms** are a special category in Dagon.  They are the 2D equivalent of a Node.  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to ‘zoom’ in statically on a detail image in a node, although it’s possible to describe a game that navigates directly from one Zoom to another to mimic an old-fashioned point&click style game with no panoramic viewing at all.
 
-* Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
+  * Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
 
-**### Spots** are very flexible and powerful.  Without spots a game would at most just be a virtual tour of a static place, moving from one node to another.  One or more spots are described as arbitrary shapes located inside the visual display of a Node.  Each spot can be assigned an image, a video, a response to being clicked on or hovered over by the mouse, or timers for spontaneous events.
-* Spots can be give an action when clicked.  There are some pre-built actions, or custom script can be called.  
-* Spots can be used to change small areas (a static image) of the node background during game play.  
-* Spots can be used to animate small areas (an mini-video) of the node background during game play.  
-* Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono and are always converted to in Dagon so that it can pan the sound around with the view.  
-* Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.
+* **Spots** are very flexible and powerful.  Without spots a game would at most just be a virtual tour of a static place, moving from one node to another.  One or more spots are described as arbitrary shapes located inside the visual display of a Node.  Each spot can be assigned an image, a video, a response to being clicked on or hovered over by the mouse, or timers for spontaneous events.
+ * Spots can be give an action when clicked.  There are some pre-built actions, or custom script can be called.  
+ * Spots can be used to change small areas (a static image) of the node background during game play.  
+ * Spots can be used to animate small areas (an mini-video) of the node background during game play.  
+ * Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono and are always converted to in Dagon so that it can pan the sound around with the view.  
+ * Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.
 
+
+***
  
-## 2D Screen Graphics
-The second main graphical element of Dagon is 2D screen graphics.  These are used to overlay flat elements that stick with the screen and do not move with the environment.  They can also be visualized as a hierarchy of elements, though not as complicated as the environment graphics.
-	Overlays
-		Images
-		Buttons
+## 2D Screen Graphics  
+The Environment described above is intended to describe the virtual world of the game.
+But games need graphics strictly limited to the computers display screen, which is where the 2D graphics library comes into play.  
+These are used to overlay flat elements that stick with the screen and do not move with the environment.  They can also be visualized as a hierarchy of elements, though not as complicated as the environment graphics.  
 
-Overlays are simply containers for collections of Images and Buttons.  They can be moved about the screen, or turned off or on.  Any Images or Buttons assigned to an overlay will move with it.  They have no visibility or size themselves, but are more like an invisible hand.  Moving the overlay will move all of its collection.  Disabling an overlay will make all of its elements disappear.
+_Overlays -> Images -> Buttons_  
+* **Overlays** are simply containers for collections of Images and Buttons.  They can be moved about the screen, or turned off or on.  Any Images or Buttons assigned to an overlay will move with it.  They have no visibility or size themselves, but are more like an invisible hand.  Moving the overlay will move all of its collection.  Disabling an overlay will make all of its elements disappear.
 
-Images are simply 2D pictures used to show graphical elements. They can be turned on or off, moved about (relative to it’s parent overlay), caused to fade in or out, and that is about it.
+* **Images** are simply 2D pictures used to show graphical elements. They can be turned on or off, moved about (relative to its parent overlay), layered on top of each other, caused to fade in or out, and that is about it.
 
-Buttons are like Images but they can also be assigned special cursors when hovered over, respond to clicks to perform some function, disabled or enabled, given timers, or be assigned sounds.
+* **Buttons** are like Images but they can also be assigned special cursors when hovered over, respond to clicks to perform some function, disabled or enabled, given timers, or be assigned sounds.
 
 With this set of elements it is possible to create almost anything required for the game, even an entire 2D game if so desired, although that would ignore a large part of the Dagon Engine.  
 Some examples of common game elements that would use these elements:
-Standalone:
-An inventory system.
-A journal for recording and displaying notes.
-		Reading books or literature.
-Puzzles.
-Closeup interaction with equipment.
-A mapping system.
-Displaying credits
-Showing popup menus
-	In cooperation with the panoramic navigation:
-A live compass
-A handheld detector of some sort
-A GPS unit
-		As an overlay encompassing the entire panoramic screen while navigating:
-			A night-vision bezel
-			View through a helmet
-			View through a telescope
-			A heads-up-display with scores, icons, etc like World of Warcraft.
+* Standalone:
+ * An inventory system.
+ * A journal for recording and displaying notes.
+ * Reading books or literature.
+ * Puzzles.
+ * Closeup interaction with equipment.
+ * A mapping system.
+ * Displaying credits
+ * Showing popup menus
+* In cooperation with the panoramic navigation:
+ * A live compass
+ * A handheld detector of some sort
+ * A GPS unit
+* As an overlay encompassing the entire panoramic screen while navigating:
+ * A night-vision bezel
+ * View through a helmet
+ * View through a telescope
+ * A heads-up-display with scores, icons, etc like World of Warcraft.
 
 Click-Reponse And Drawing Order of Overlapping Buttons
 If Buttons are moved to overlap each other, there must be some system to determine which one is on top.
@@ -66,6 +65,12 @@ Dagon uses a basic first-in-first-out approach.
 •	If this example is clicked on, button2 will take the response.  Because button2 is visually overlapping button one, you are always clicking on what you can see.  (use of buttons images with alpha might allow for confusion though)
 Screen FX
 Screen FX cover the entire screen of the node display (not the 2D graphics) and provide various visual distortions, movement or brightness/color changes as desired.
+
+To bring it all together, here is an illustration of how the various elements are related:
+
+![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
+
+***
 
 Audio
 	Audio resources are always stored in the Resources/Audio sub-folder. 

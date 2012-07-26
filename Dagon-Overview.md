@@ -1,6 +1,4 @@
-### This page is still in edit; it hasn't been formatted at all yet.  I'll be back-shadowphile.
-
-# Dagon Structure
+# The Main Elements of Dagon
 
 ## **The Enviroment**
 Dagon is for creating adventure games, and those can often be thought of as a collection of places to move between.
@@ -65,6 +63,10 @@ For dialogue, thoughts, reminders, or any kind of need to display text, there is
 To bring it all together, here is an illustration of how the various elements are related:
 
 ![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
+
+This illustration describes how the various graphical elements are stacked up according to how they are seen:
+
+![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)
 
 ***
 

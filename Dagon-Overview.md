@@ -70,13 +70,23 @@ This illustration describes how the various graphical elements are stacked up ac
 
 ***
 
-Audio
-	Audio resources are always stored in the Resources/Audio sub-folder. 
-	All audio files should be in the Ogg Vorbis format (.ogg or .oga) in single-channel only.
-The same Audio object is the basis for all sounds, be they voices, sound effects, music, background sounds, or user-interface feedback.
-Audio is always brought into the script as an Audio object.  Often the Audio object is ‘attached’ to another object so that the object will have it’s own related sound(s).
-Room’s can have their own sounds.  They can also have their own footstep sound for when movement occurs.
-Repetitive sounds can be triggered by Dagon timers or more sophisticated forms of script gymnastics.
-Music sounds can be triggered manually in the script, often in layers that can fade in or out as the scene requires.
-Buttons can be assigned a sound that can be used as a default click if it ‘looks’ like a button in the screen rendering.
-Multiple audio objects can be started and stopped, or forced to synchronize.
+## Audio
+A game wouldn't be any good without sound and Dagon has a simple system for adding as much sound as you want.
+* Audio resources are always stored in the Resources/Audio sub-folder. 
+* All audio files should be in the Ogg Vorbis format (.ogg or .oga) in single-channel only.  
+
+Audio is always brought into the script as an 'Audio object'.
+* The Audio object can be ‘attached’ to almost anything so that it will have its own related sound(s).  
+* The same Audio 'object' is the basis for all sounds, be they voices, sound effects, music, background sounds, or user-interface feedback like beeps or clicks.  
+* Rooms, Nodes, Zooms and Spots can each have their own sounds.
+* Rooms and Nodes can also have their own footstep sound for when movement occurs.  
+* Repetitive sounds can be triggered by Dagon timers or more sophisticated forms of script gymnastics.  
+* Music sounds can be triggered manually in the script, often in layers that can fade in or out as the scene requires.
+* Buttons can be assigned a sound that can be used as a default click, usually for buttons that actually look and act like real buttons or switches.  
+* Multiple audio objects can be started and stopped, or forced to synchronize.
+
+Details of how audio is used in specific situations is fully described in the relevant sections later.
+
+## Timer
+Without control over time, a game would be totally lax and only react to the player, never taking action on its own.  No spontaneous sounds, no way for the game to bring a real-time dimension to the experience.
+More later....

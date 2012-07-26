@@ -1,6 +1,6 @@
 # The Main Elements of Dagon
 
-## **The Enviroment**
+## **The Virtual Enviroment**
 Dagon is for creating adventure games, and those can often be thought of as a collection of places to move between.
 From a certain perspective, there is a nesting of places in Dagon from largest to smallest:  
 
@@ -67,8 +67,6 @@ To bring it all together, here is an illustration of how the various elements ar
 This illustration describes how the various graphical elements are stacked up according to how they are seen:
 
 ![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)
-
-***
 
 ## Audio
 A game wouldn't be any good without sound and Dagon has a simple system for adding as much sound as you want.

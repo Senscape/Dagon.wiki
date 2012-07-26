@@ -20,11 +20,8 @@ _Rooms->Nodes->Zooms->Spots_
  * Spots can be used to change small areas (a static image) of the node background during game play.  
  * Spots can be used to animate small areas (an mini-video) of the node background during game play.  
  * Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono and are always converted to in Dagon so that it can pan the sound around with the view.  
- * Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.
+ * Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.  
 
-
-***
- 
 ## 2D Screen Graphics  
 The Environment described above is intended to describe the virtual world of the game.
 But games need graphics strictly limited to the computers display screen, which is where the 2D graphics library comes into play.  
@@ -37,7 +34,8 @@ _Overlays -> Images -> Buttons_
 
 * **Buttons** are like Images but they can also be assigned special cursors when hovered over, respond to clicks to perform some function, disabled or enabled, given timers, or be assigned sounds.
 
-With this set of elements it is possible to create almost anything required for the game, even an entire 2D game if so desired, although that would ignore a large part of the Dagon Engine.  
+With this set of elements it is possible to create almost anything required for the game, even an entire 2D game if so desired, although that would ignore a large part of the Dagon Engine.
+ 
 Some examples of common game elements that would use these elements:
 * Standalone:
  * An inventory system.
@@ -58,13 +56,11 @@ Some examples of common game elements that would use these elements:
  * View through a telescope
  * A heads-up-display with scores, icons, etc like World of Warcraft.
 
-Click-Reponse And Drawing Order of Overlapping Buttons
-If Buttons are moved to overlap each other, there must be some system to determine which one is on top.
-Dagon uses a basic first-in-first-out approach.
-•	If button 1 is declared then button2 is declared in an overlapping position, button2 will always be on top.
-•	If this example is clicked on, button2 will take the response.  Because button2 is visually overlapping button one, you are always clicking on what you can see.  (use of buttons images with alpha might allow for confusion though)
-Screen FX
-Screen FX cover the entire screen of the node display (not the 2D graphics) and provide various visual distortions, movement or brightness/color changes as desired.
+## Screen Effects  
+Screen effects cover the entire screen of the node display (not the 2D graphics) and provide various visual distortions, movement or brightness/color changes as desired.  Some of them affect the screen pixels individually, like noise or brightness changes, and some of them affect the player's view, causing special motions like wobbling or involuntary 'scared' movements.
+
+## Screen Text
+For dialogue, thoughts, reminders, or any kind of need to display text, there is a system to manage libraries of text and display them or or any text sentence on the screen, at the bottom. Text scrolls up and fades out as it builds up.  The built-in 'Feed' system that manages the helps manage libraries of text also allow the simultaneous playing of a sound.  The intention is to both read and hear dialogue, although other uses like an audio 'stab' with certain alarming text are not forbidden.
 
 To bring it all together, here is an illustration of how the various elements are related:
 

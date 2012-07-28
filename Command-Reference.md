@@ -8,6 +8,7 @@
  * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}
 * object:setName(“name”)
 * object:setDefaultFadeLevel(??)
+
 ## Room Object
 * room "room.lua"
  * Creates a Room object and adds all the nodes in that room file.  The string parameter is a .lua filename defining the room.  Creates the object on the first call, but only references on later calls.
@@ -20,7 +21,8 @@
  * Timer runs whenever the room is occupied, if loop=true,  otherwise it runs once when entered.
 * Room object = currentRoom()
  * Gets the current room being occupied
-## Node
+
+## Node Object
 * Node object = Node(“name", "description")
  * “name” is the exact filename, without suffix, of the *.tex file packed with 6 cubeface images.
  * “description” is a text that can be used for whatever
@@ -44,7 +46,7 @@
 * node:setDefaultFootstep(Audio object)
  * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.
 
-Spot
+## Spot Object
 Spot object = Spot(direction, Outline table, table of options)
 Creates a Spot object, but note that it only describes the shape, direction, and general behavior.
 Available directions:

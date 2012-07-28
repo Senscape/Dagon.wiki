@@ -2,47 +2,47 @@
 
 # Object List – Specific to the Dagon Engine  
 ## General to all Objects  
-* object:setFadeLevel(??)
- * Causes error as described..
-* object:setFadeSpeed(speed)
- * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}
-* object:setName(“name”)
-* object:setDefaultFadeLevel(??)
-## Room Object  
-* room "room.lua"
- * Creates a Room object and adds all the nodes in that room file.  The string parameter is a .lua filename defining the room.  Creates the object on the first call, but only references on later calls.
-* Audio object = room:addAudio(Audio object)
- * Adds an audio object to a room.  Could be a music layer or a sound effect.     Audio added to a room will play when the room is occupied, unless it is turned off.  See audio objects for details
-* room:setDefaultFootstep(Audio object)
- * Default sound whenever a move is performed, if not defined in a node.
-* Timer object  = room:startTimer(seconds,loop option, function())
- * See Timer object for details
- * Timer runs whenever the room is occupied, if loop=true,  otherwise it runs once when entered.
-* Room object = currentRoom()
- * Gets the current room being occupied
-## Node
-* Node object = Node(“name", "description")
- * “name” is the exact filename, without suffix, of the *.tex file packed with 6 cubeface images.
- * “description” is a text that can be used for whatever
-* node:setDescription(“description”)
- * sets or changes the node’s description text
-* Text = node:description()
- * Get the node’s description
-* node:link(table of direction values= node object)
- * This is a shortcut method that allows general mouse-click navigation without explicitly adding spots.
- * example: node:link({N=node1, S=node3, etc})   note the brackets 
- * Available direction values {N,S,E,W, U,D,NE,SE,NW,SW}
-* Spot object = node:addSpot(Spot object))
- * Adds a spot to the node.  Note that spot details are specified within the Spot object.  See Spot object for details.
-* node:disable()
- * Turns off the mouse interaction and cursor disappears
-* node object = currentNode()
- * Returns the current Node being occupied.
-* timer object = node:startTimer(seconds, loop option, function())
- * See Timer object for details.
- * Timer runs whenever the node is occupied, if loop=true,  otherwise it runs once when entered.
-* node:setDefaultFootstep(Audio object)
- * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.
+* object:setFadeLevel(??)  
+ * Causes error as described..  
+* object:setFadeSpeed(speed)  
+ * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}  
+* object:setName(“name”)  
+* object:setDefaultFadeLevel(??)  
+## Room Object    
+* room "room.lua"  
+ * Creates a Room object and adds all the nodes in that room file.  The string parameter is a .lua filename defining the room.  Creates the object on the first call, but only references on later calls.  
+* Audio object = room:addAudio(Audio object)  
+ * Adds an audio object to a room.  Could be a music layer or a sound effect.  Audio added to a room will play when the room is occupied, unless it is turned off.  See audio objects for details  
+* room:setDefaultFootstep(Audio object)  
+ * Default sound whenever a move is performed, if not defined in a node.  
+* Timer object  = room:startTimer(seconds,loop option, function())  
+ * See Timer object for details  
+ * Timer runs whenever the room is occupied, if loop=true,  otherwise it runs once when entered.  
+* Room object = currentRoom()  
+ * Gets the current room being occupied  
+## Node  
+* Node object = Node(“name", "description")  
+ * “name” is the exact filename, without suffix, of the *.tex file packed with 6 cubeface images.  
+ * “description” is a text that can be used for whatever  
+* node:setDescription(“description”)  
+ * sets or changes the node’s description text  
+* Text = node:description()  
+ * Get the node’s description  
+* node:link(table of direction values= node object)  
+ * This is a shortcut method that allows general mouse-click navigation without explicitly adding spots.  
+ * example: node:link({N=node1, S=node3, etc})   note the brackets   
+ * Available direction values {N,S,E,W, U,D,NE,SE,NW,SW}  
+* Spot object = node:addSpot(Spot object))  
+ * Adds a spot to the node.  Note that spot details are specified within the Spot object.  See Spot object for details.  
+* node:disable()  
+ * Turns off the mouse interaction and cursor disappears  
+* node object = currentNode()  
+ * Returns the current Node being occupied.  
+* timer object = node:startTimer(seconds, loop option, function())  
+ * See Timer object for details.  
+ * Timer runs whenever the node is occupied, if loop=true,  otherwise it runs once when entered.  
+* node:setDefaultFootstep(Audio object)  
+ * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.  
 
 Spot
 Spot object = Spot(direction, Outline table, table of options)

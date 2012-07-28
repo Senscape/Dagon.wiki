@@ -1,95 +1,114 @@
-## This page is still in edit and is not supposed to be readable.  It's much more readable right now in edit mode :)
+## This page is still in edit...bear with me
 
 # Object List – Specific to the Dagon Engine  
 ## General to all Objects  
 * object:setFadeLevel(??)
- * Causes error as described
+ * Not tested...
 * object:setFadeSpeed(speed)
  * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}
 * object:setName(“name”)
+ * Not tested
 * object:setDefaultFadeLevel(??)
+ * Not tested
 
 ## Room Object
-* room "room.lua"
- * Creates a Room object and adds all the nodes in that room file.  The string parameter is a .lua filename defining the room.  Creates the object on the first call, but only references on later calls.
+* room "name"
+  * Creates a Room object and builds up all the nodes in that room file.  Creates the object on the first call, but only references on later calls.
+  * 'name' is both the name of a .lua file and defines the name of the room being created.
+  * The default location for all room files is project/Rooms folder.
+  * This is one of the few Dagon instructions that doesn't seem to conform to any LUA interpretation.
+  * Rooms are top-level objects but are not directly visible as they have no graphics of their own.
+  * All nodes that are created must be done so inside a room file.
+
 * Audio object = room:addAudio(Audio object)
- * Adds an audio object to a room.  Could be a music layer or a sound effect.  Audio added to a room will play when the room is occupied, unless it is turned off.  See audio objects for details
-* room:setDefaultFootstep(Audio object)
+ * Adds an audio object to a room.  Could be a music layer or a sound effect.  Audio added to a room will play when the room is occupied, unless it is turned off.  See Audio objects for dealing with the details
+* room:setDefaultFootstep(Audio object or audio filename?)
  * Default sound whenever a move is performed, if not defined in a node.
 * Timer object  = room:startTimer(seconds,loop option, function())
- * See Timer object for details
- * Timer runs whenever the room is occupied, if loop=true,  otherwise it runs once when entered.
+ * When the Timer is started, it counts down from 'seconds' and calls the 'function()' when it hits zero.
+ * If the loop option reads 'loop = true', timer will automatically start over
+ * (not clear)Timer runs whenever the room is entered, otherwise not. (auto = true?)
+ * See Timer objects for details
 * Room object = currentRoom()
  * Gets the current room being occupied
 
 ## Node Object
 * Node object = Node(“name", "description")
- * “name” is the exact filename, without suffix, of the *.tex file packed with 6 cubeface images.
- * “description” is a text that can be used for whatever
+ * 'name' is the exact filename, without suffix, of the *.tex file packed with 6 cube-face images.
+ * See Node Textures for details.
+ * Default location for the 'name' files: project/Resources/Nodes folder
+ * 'description' is a text that can be used for whatever (?)
 * node:setDescription(“description”)
- * sets or changes the node’s description text
+ * sets or changes the node’s description text.  Used whenever a short description text is needed.
 * Text = node:description()
  * Get the node’s description
-* node:link(table of direction values= node object)
+* node:link(table of direction values = node object)
  * This is a shortcut method that allows general mouse-click navigation without explicitly adding spots.
- * example: node:link({N=node1, S=node3, etc})   note the brackets
- * Available direction values {N,S,E,W, U,D,NE,SE,NW,SW}
+ * example: node:link({N=node1, S=node3, etc}).....note the brackets
+ * Available direction values {N,S,E,W, U,D,NE,SE,NW,SW}.....(the order does not matter)
 * Spot object = node:addSpot(Spot object))
- * Adds a spot to the node.  Note that spot details are specified within the Spot object.  See Spot object for details. 
+ * Adds a spot to the node.  Spot details are specified within the Spot object.  See Spot object for details. 
 * node:disable()
- * Turns off the mouse interaction and cursor disappears
+ * Turns off the mouse interaction and cursor disappears (?)
 * node object = currentNode()
  * Returns the current Node being occupied.
 * timer object = node:startTimer(seconds, loop option, function())
- * See Timer object for details.
- * Timer runs whenever the node is occupied, if loop=true,  otherwise it runs once when entered.
-* node:setDefaultFootstep(Audio object)
+ * When the Timer is started, it counts down from 'seconds' and calls the 'function()' when it hits zero.
+ * If the loop option reads 'loop = true', timer will automatically start over
+ * (not clear)Timer runs whenever the node is entered, otherwise not. (auto = true?)
+ * See Timer objects for details
+* node:setDefaultFootstep(Audio object or audio filename?)
  * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.
 
 ## Spot Object
-Spot object = Spot(direction, Outline table, table of options)
-Creates a Spot object, but note that it only describes the shape, direction, and general behavior.
-Available directions:
-NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT     CURRENT uses direction ?
-Outline table = table of x,y coordinate pairs on a cube face to define the spots active area.
-Coordinates are with respect fto the upper left corner of image.
-Example: {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  What happens if the order is out of sequence and does not cleanly trace the outline?
-What are general spot options and how are they used?
-auto = true/false  What does ‘auto’ mean?
-volume = 0 to 100
-sync = true/false  What does ‘sync’ mean?
-loop = true/false
-type object = spot:attach(Spot type, filename or object)
-‘type object’ is whatever the object type that was attached.
-Filename or object depends on what the Spot type was used
-See Spot types below for details of each
-spot:disable()
-Becomes inactive and invisible and inaudible?
-spot:enable()
-Does this force any events, timers, audio or video to automatically start?  What if has been stopped by the spot:stop() command?
-spot:start()
-Needs details, see above.
-spot:stop()
-Needs details, see above.
-spot:setCursor( cursor type)
-Sets the default cursor whenever mouse hovers over a spot.
-spot:play()
-boolean = spot:isPlaying()
-Returns whether a spot is playing.  Need definition of what a ‘playing spot’ means.
-Spot types:
-AUDIO
-Attaches an audio object to the spot
-VIDEO
-Attaches a video object to the spot
-IMAGE
-Attaches an image to the spot
-FEED
-Attaches a Feed function to the spot.  Feed adds text to the bottom of the screen using the Feed() function, which is not in the Engine but a script module.
-SWITCH
-Attaches a switch() function to the spot.
-FUNCTION
-Attaches a custom user-defined function to the spot.
-Overlay
+* Spot object = Spot(direction, Outline table, table of options)
+ * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.
+ * Available directions:  
+   NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT     CURRENT uses direction ?
+ * Outline table = table of x,y coordinate pairs on a cube face to define the spot's clickable area.  
+   Coordinates are with respect to the upper left corner of image.  
+ * Example: {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  
+    ??? What happens if the order is out of sequence and does not cleanly trace the outline?
+ * ?? What are general spot options and how are they used?
+ * auto = true/false  What does ‘auto’ mean?
+ * volume = 0 to 100
+ * ?? sync = true/false  What does ‘sync’ mean?
+ * loop = true/false  
+  Loops the attached video or audio??
+* type object = spot:attach(Spot type, filename or object)
+ * ?? ‘type object’ is whatever the object type that was attached.
+ * ?? Filename or object depends on what the Spot type was used
+ * See Spot types below for details of each
+* spot:disable()
+ * ?? Becomes inactive and invisible and inaudible?
+* spot:enable()
+ * ?? Does this force any events, timers, audio or video to automatically start?  What if has been stopped by the spot:stop() command?
+* spot:start()
+ * ??Needs details, see above.
+* spot:stop()
+ * ??Needs details, see above.
+* spot:setCursor(cursor type)
+ * Sets the default cursor whenever mouse hovers over a spot.
+ * See table of cursor types
+* spot:play()
+ * ??? details!
+* boolean = spot:isPlaying()
+ * Returns whether a spot is playing.  Need definition of what a ‘playing spot’ means.
+* Spot types:
+ * AUDIO  
+   Attaches an audio object to the spot (need to add what info follows the keyword)
+ * VIDEO  
+   Attaches a video object to the spot (need to add what info follows the keyword)
+ * IMAGE  
+   Attaches an image to the spot (need to add what info follows the keyword)
+ * FEED  
+   Attaches a Feed function to the spot.  Feed adds text to the bottom of the screen using the Feed() function, which is not in the Engine but a script module.  (need to add what info follows the keyword)
+* SWITCH
+ * Attaches the room/node switch() command to the spot.
+* FUNCTION
+ * Attaches a custom user-defined function to the spot.
+
+## Overlay
 Overlay object = Overlay('name')
 Creates an Overlay object  with the given name.
 overlay:addButton(Button object)
@@ -112,7 +131,8 @@ Adds an Image object to the overlay
 Image position is relative to upper left corner position of overlay
 pos x, pos y = overlay:position()
 returns the screen position of the upper-left corner of the overlay
-Image
+
+## Image
 Image object = Image(image “filename”)
 Creates an Image Object.  Note, must be attached to an Overlay.
 image:setPosition(x,y)
@@ -131,7 +151,8 @@ image:disable()
 image off
 image:enable()
 image on
-Button
+
+## Button
 button object = Button(x pos, y pos, x size, y size)
 position is relative to containing overlay
 size is in screen pixels
@@ -167,10 +188,12 @@ button:fadeIn()
 uses object’s fade settings
 button:fadeout()
 uses objects fade settings
-Timer
+
+## Timer
 Timer object =  startTimer(seconds, loop flag, function())
 stopTimer(Timer object)
-Audio
+
+## Audio
 audio object = Audio(filename, [table of audio options])
 creates an Audio object, optional table of audio options, set below
 audio:setFadeSpeed(value from FadeSpeed table)
@@ -180,7 +203,8 @@ audio.volume = 0 to 100
 audio options:
 loop  = true/false
 volume = 0 to 100
-Video
+
+## Video  (this is currently a mess, need more info)
 Video object = Video(auto,loop,sync)
 Creates a Video object
 loop  = true/false
@@ -217,169 +241,150 @@ o	    void unload();
 o	    void update();
 o	
 
+***
+## Libraries in Dagon  
+Libraries in Dagon are for general non-object commands and use a '.' as the separator.  They can be accessed from anywhere.  
+The three libraries are 'cursor', 'effects' and 'config'
+* Cursor
+ * cursor.load(type, “image filename”)
+ * cursor.disable()
+ * cursor.enable()
+ * cursor-type table {NORMAL, DRAGGING, LEFT, RIGHT, UP, DOWN, UP_LEFT, UP_RIGHT, DOWN_LEFT, DOWN_RIGHT, FORWARD, BACKWARD, USE, LOOK, TALK, CUSTOM}
 
- 
+* Screen FX    
+These effects take effect immediately.  Need info on some of the accepted ranges....?
+ * effects.throbstyle = n to m
+ * effects.throb = 0 to 100
+ * effects.motionBlur = 700 ?
+ * effects.sharpen = 50 ?
+ * effects.brightness = 150 ?
+ * effects.contrast = 120 ?
+ * effects.saturation = 0 to 100
+ * effects.noise = 0 to 100
+ * effects.sepia = 0 to 100
+
+* Engine Configuration  
+General configuration of the engine.  At least some of these will have no effect after the first script is called and must be preset in Dagon.cfg.  (needs testing)  
+Many of these can read, not tested though..
+ * config.controlMode = value from Control Mode table
+ * config.debugMode = true/false
+ * config.displayWidth = number of pixels
+ * config.displayHeight = number of pixels
+ * config.effects = true/false
+ * config.fullScreen = true/false
+ * config.log = true/false
+ * config.script = name of first LUA file executed, as in “Asylum”, no extension, in same directory as Dagon.exe
+ * config.showSplash = true/false
+ * config.verticalSync = true/false
+ * config.antialiasing = true/false
+ * config.autopaths = ???
+ * config.autorun = true/false
+ * config.displayDepth = ???
+ * config.dust = ?
+ * config.framebuffer = ???
+ * config.framerate = frames/sec value
+ * config.mute = true/false
+ * config.showHelpers = true/false
+ * config.showSpots = true/false
+ * config.texCompression = ???
+ * config.scare = ???
+ * config.setTexExtension = “ext”  
+ Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’
+
+## Top-Level Dagon Commands  
+All of these commands can be called from anywhere
+* Node object = currentNode()
+ * Returns the current Node object occupied
+* Room object = currentRoom()
+ * Returns the current Room object occupied
+* play(filename)
+ * Immediately executes the file, whether an audio or a video
+* lookAt(value from Direction table)
+ * Moves the camera view to the direction indicated
+* switch(node object or room object)
+ * Immediately loads the node indicated, or the default node if a room is indicated.
+* feed(text, audio file or object?)
+ * Causes a text message to appear on the screen, accompanied by the optional audio
+* sleep(timer value in seconds)
+*  Causes the player’s dog to fall asleep for the seconds indicated
+* timer object = startTimer(seconds, loop option, function())
+*  Manually starts a new Timer with the given options and returns the Timer object for reference later.
+* register(value from Event table, function())  
+ * Sets up a function to be called whenever the event occurs
+* setFont(FEED,font filename, font size)     
+ * Sets or changes the font used by the Feed mechanism 
+* hotkey(value from Hotkey table, function())   
+ * Assigns a function to a keyboard key that is called whenever it is pressed.
+* snap()    
+ * Saves a screenshot (with timestamp) to the project folder as a TGA file.
+
+## Dagon.cfg Commands
+* antialiasing = true/false
+ * not working
+* autopaths = true/false
+ * must provide paths if false..
+ * if true..these subfolders should exist in the main folder
+ * Modules/             	-all lua files not rooms
+ * Resources/Audio/  	-audio files
+ * Resources/Cursors/   	-cursor images
+ * Resources/Fonts/   	-font files
+ * Resources/Images/  	-image files
+ * Resources/Nodes  	-image files for cube faces
+ * Rooms/   		-all the lua files that create rooms
+ * Resources/Video  	-video files
+ * must provide paths if false..
+* autorun = true/false
+ * will cause Dagon to not run, what is the use?
+* controlMode = FIXED, DRAG, OR FREE
+ * sets control method with mouse.  FIXED is no control right now.
+* debugMode = true/false
+ * enables debug HUD and console
+* displayWidth = size in pixels
+ * if done in full-screen mode, will push to upper left corner
+* displayHeight = size in pixels
+ * if done in full-screen mode, will push to upper left corner
+* displayDepth = 8, 16, 24, 32  ?????
+* framebuffer = true/false
+* framerate = true/false
+* effects = true/false
+* fullscreen = true/false
+ * will override config’d resolution to fit monitor or OS display setting
+* log = true/false
+ * saves console information to a Dagon.log file.
+* mute = true/false
+ * controls all audio output
+* script = "filename" where filename is initial *.lua file that is called.
+ * Must be in same folder as Dagon.exe
+* showHelpers = true/false
+ * indicators to help find clickable spots
+* shotSpots = true/false
+ * spot region highlighting (for developers)
+* showSplash = true/false
+ * pre-game splash screen
+* texCompression = true/false
+ * indicates whether node image files are stored compressed?
+* texExtension = “tex”, “png”, or “tga”  not implemented yet????
+ * extension used when hunting for node image files
+* verticalSync = true/false
+ * limits screen update rate to (usually) 60 frames/sec.  Stops visual glitches.
+
+## Table Reference  
 Tables used by Dagon
-Texture Face
-N,S,E,W,U,D
-Spot Direction
-NORTH, EAST, WEST, SOUTH,UP,DOWN,NORTHEAST,SOUTHEAST,NORTHWEST,SOUTHWEST,CURRENT
-Control Mode
-DRAG, FIXED,FREE
-Events
-ENTER_NODE
-ENTER_ROOM
-LEAVE_NODE
-LEAVE_ROOM
-PRE_RENDER
-POST_RENDER
-MOUSE_BUTTON
-MOUSE_MOVE
-RESIZE
-Colors
-BLACK,BLUE,GREEN,CYAN,RED,MAGENTA,BROWN,LIGHTGRAY,DARKGRAY,BRIGHTBLUE,BRIGHTGREEN,BRIGHTCYAN,BRIGHTRED,BRIIGHTMAGENTA,YELLOW,WHITE
-Keyboard Keys
-F1,F2, …, F12
-Fade Speed
-SLOWEST,SLOW,FAST,FASTEST
-
-
-Libraries in Dagon
-Cursor
-cursor.load(type, “image filename”)
-cursor.disable()
-cursor.enable()
-cursor types:
-NORMAL,
-DRAGGING,
-LEFT,
-RIGHT,
-UP,
-DOWN,
-UP_LEFT,
-UP_RIGHT,
-DOWN_LEFT,
-DOWN_RIGHT,
-FORWARD,
-BACKWARD,
-USE,
-LOOK,
-TALK,
-CUSTOM
-
-System
-
-Top-Level Dagon Commands
-
-Node object = currentNode()
-Returns the current Node object occupied
-Room object = currentRoom()
-Returns the current Room object occupied
-play(filename)
-Executes the file, whether an audio or a video
-lookAt(value from Direction table)
-Moves the camera view to the direction indicated
-switch(node object or room object)
-Immediately loads the node indicated, or the default node of the room indicated.
-feed(text, audio file or object)
-Causes a text message to appear on the screen, accompanied by the optional audio
-sleep(timer value in seconds)
-Causes the player’s cat to fall asleep for the seconds indicated
-timer object = startTimer(seconds, loop option, function())
-Starts a Timer with the given options and returns the Timer object for reference later.
-register(value from Event table, function())  
-Sets up a function to be called whenever the event occurs
-setFont(FEED,font filename, font size)     
-Sets or changes the font used by the Feed mechanism 
-hotkey(Keyboard key, function())   
-Assigns a key to a function that is called whenever it is pressed.
-snap()    
-Saves a screenshot to the project folder as a TGA file.
- 
-Engine Configuration Properties
-
-Screen FX    These effects take effect immediately.
-effects.throbstyle = n to m
-effects.throb = 0 to 100
-effects.motionBlur = 700 ?
-effects.sharpen = 50 ?
-effects.brightness = 150 ?
-effects.contrast = 120 ?
-effects.saturation = 0 to 100
-effects.noise = 0 to 100
-effects.sepia = 0- to 100
-General
-Note: most of these can be read
-config.controlMode = value from Control Mode table
-config.debugMode = true/false
-config.displayWidth = number of pixels
-config.displayHeight = number of pixels
-config.effects = true/false
-config.fullScreen = true/false
-config.log = true/false
-config.script = name of first LUA file executed, as in “Asylum”, no extension
-config.showSplash = true/false
-config.verticalSync = true/false
-config.antialiasing = true/false
-config.autopaths = ???
-config.autorun = true/false
-config.displayDepth = ???
-config.dust = ?
-config.framebuffer = ???
-config.framerate = frames/sec value
-config.mute = true/false
-config.showHelpers = true/false
-config.showSpots = true/false
-config.texCompression = ???
-config.scare = ???
-config.setTexExtension = “ext”       
-Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’
-Dagon.cfg Commands
-antialiasing = true/false
-not working
-autopaths = true/false
-must provide paths if false..
-if true..these subfolders should exist in the main folder
-Modules/             	-all lua files not rooms
-Resources/Audio/  	-audio files
-Resources/Cursors/   	-cursor images
-Resources/Fonts/   	-font files
-Resources/Images/  	-image files
-Resources/Nodes  	-image files for cube faces
-Rooms/   		-all the lua files that create rooms
-Resources/Video  	-video files
-must provide paths if false..
-autorun = true/false
-will cause Dagon to not run, what is the use?
-controlMode = FIXED, DRAG, OR FREE
-sets control method with mouse.  FIXED is no control.
-debugMode = true/false
-enables debug HUD and console
-displayWidth = size in pixels
-if done in full-screen mode, will push to upper left corner
-displayHeight = size in pixels
-if done in full-screen mode, will push to upper left corner
-displayDepth = 8, 16, 24, 32  ?????
-framebuffer = true/false
-framerate = true/false
-effects = true/false
-fullscreen = true/false
-will override config’d resolution to fit monitor or OS display setting
-log = true/false
-saves console information to a Dagon.log file.
-mute = true/false
-controls all audio output
-script = "filename" where filename is initial *.lua file that is called.
-Must be in same folder as Dagon.exe
-showHelpers = true/false
-indicators to help find clickable spots
-shotSpots = true/false
-spot region highlighting (for developers)
-showSplash = true/false
-pre-game splash screen
-texCompression = true/false
-indicates whether node image files are stored compressed?
-texExtension = “tex”, “png”, or “tga”  ????
-extension used when hunting for node image files
-verticalSync = true/false
-limits screen update rate to (usually) 60 frames/sec.  Stops visual glitches.
+* Texture Face {N,S,E,W,U,D}
+* Spot Direction {NORTH, EAST, WEST, SOUTH, UP, DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT}
+* Control Mode {DRAG,FIXED,FREE}
+* Events {
+ * ENTER_NODE...not implemented
+ * ENTER_ROOM...not implemented
+ * LEAVE_NODE...not implemented
+ * LEAVE_ROOM...not implemented
+ * PRE_RENDER...not implemented???
+ * POST_RENDER...occurs after every screen graphics update
+ * MOUSE_BUTTON...occurs whenever mouse button is clicked ???
+ * MOUSE_MOVE....occurs whenever the mouse is moved (watch-me-saturate-my-CPU-mode)
+ * RESIZE...occurs whenever the display window has been resized
+}
+* Color {BLACK, BLUE, GREEN, CYAN, RED, MAGENTA, BROWN, LIGHTGRAY,  
+ DARKGRAY, BRIGHTBLUE, BRIGHTGREEN, BRIGHTCYAN, BRIGHTRED,B RIIGHTMAGENTA, YELLOW, WHITE}
+* Keyboard Keys {F1,F2, …, F12}....on Windows F10 and F12 seem to have problems
+* Fade Speed {SLOWEST,SLOW,FAST,FASTEST}...what are these in seconds?

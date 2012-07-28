@@ -110,84 +110,84 @@
 
 ## Overlay
 * Overlay object = Overlay('name')
-* Creates an Overlay object  with the given name.
+ * Creates an Overlay object  with the given name.
 * overlay:addButton(Button object)
-* Adds a Button object to the overlay
+ * Adds a Button object to the overlay
 * overlay:enable()
-* Turns on display and mouse interactions 
+ * Turns on display and mouse interactions 
 * overlay:disable()
-* Turns off display and mouse interactions
+ * Turns off display and mouse interactions
 * overlay:move(x, y)
-* Move location of Overlay object relative to current position (a ‘shift’, does not remember old position)
+ * Move location of Overlay object relative to current position (a ‘shift’, does not remember old position)
 * overlay:fadeIn()  
-* Like enable, but uses Fade settings, see general object settings
+ * Like enable, but uses Fade settings, see general object settings
 * overlay:fadeOut()
-* like disable, but uses Fade settings, see general object settings
+ * like disable, but uses Fade settings, see general object settings
 * overlay:setPosition(x,y)
-* move upper left corner position of overlay to x,y in screen coordinates
-* attached buttons and images will move with it
+ * move upper left corner position of overlay to x,y in screen coordinates
+ * attached buttons and images will move with it
 * overlay:addImage(Image object)
-* Adds an Image object to the overlay
-* Image position is relative to upper left corner position of overlay
+ * Adds an Image object to the overlay
+ * Image position is relative to upper left corner position of overlay
 * pos x, pos y = overlay:position()
-* returns the screen position of the upper-left corner of the overlay
+ * returns the screen position of the upper-left corner of the overlay
 
 ## Image
 * Image object = Image(image “filename”)
-* Creates an Image Object.  Note, must be attached to an Overlay.
+ * Creates an Image Object.  Note, must be attached to an Overlay.
 * image:setPosition(x,y)
-* sets image  position in screen pixels relative to containing overlay
+ * sets image position in screen pixels relative to containing overlay
 * pos x, pos y = image: position()
-* gets position of image relative to containing overlay
+ * gets position of image relative to containing overlay
 * image:move(x,y)
-* moves image relative to current position in pixels, does not remember old positions
+ * moves image relative to current position in pixels.
 * image:setSize((x,y)
-* sets image size in screen pixels
+ * sets image size in screen pixels
 * size x, size y = image:size()
-* gets image size in screen pixels
+ * gets image size in screen pixels
 * image:scale(multiplier)
-* changes size of image by a factor.  Multiplier = 1 is no change.  Does this remember, or is it lossy?
+ * changes size of image by a factor.  Multiplier = 1 is no change.
 * image:disable()
-* image off
+ * image off
 * image:enable()
-* image on
+ * image on
 
 * ## Button
 * button object = Button(x pos, y pos, x size, y size)
-* position is relative to containing overlay
-* size is in screen pixels
+ * position is relative to containing overlay
+ * size is in screen pixels
 * button:setAction(type, function object)
-* type of behavior when clicked
-* FUNCTION, followed by a function
-* SWITCH, followed by a room or node
-* FEED, followed by text plus optional audio
+ * type of behavior when clicked
+ * FUNCTION, followed by a function()
+ * SWITCH, followed by a room or node
+ * FEED, followed by text (, and optional audio  ???)
 * button:setCursor(cursor object)
-* cursor when mouse hovers over button
+ * cursor when mouse hovers over button
 * button:setImage(image filename)
-* image for button (does not use an Image object)
+ * image for button (does not use an Image object)
 * button:setSize(x,y)
-* size in screen pixels
+ * size in screen pixels
 * button:scale(multiplier)
-* changes size of image by a factor.  Multiplier = 1 is no change.  Does not remember old size.
+ * changes size of image by a factor.  Multiplier = 1 is no change.  Does not remember old size.
 * button:setPosition(x,y)
-* position in screen pixels relative to containing overlay
+ * position in screen pixels relative to containing overlay
 * size x, size y = button:size()
-* gets button size in screen pixels
+ * gets button size in screen pixels
 * pos x, pos y = button:position()
-* gets buttons position in screen pixels relative to containing overlay
+ * gets buttons position in screen pixels relative to containing overlay
 * text = button:text()
-* gets text displayed by button
+ * gets text displayed by button
 * button:setText(“text”)
-* sets text displayed by button
+ * sets text displayed by button
 * button:setFont(font filename, size)
-* sets default font for the overlay, and the font size
+ * sets default font for the overlay, and the font size
 * button:setTextColor(0xAARRGGBB)
-* color for the default overlay. 
-* Format is alpha, red, green blue for each two characters.  FF is max, 00 minimum.
+ * color for the default overlay. 
+ * Format is alpha, red, green blue for each two characters.  FF is max, 00 minimum.
 * button:fadeIn()
-* uses object’s fade settings
+ * uses object’s fade settings
 * button:fadeout()
-* uses objects fade settings
+ * uses objects fade settings
 
 ## Timer
 * Timer object =  startTimer(seconds, loop flag, function())
@@ -195,16 +195,17 @@
 
 ## Audio
 * audio object = Audio(filename, [table of audio options])
-* creates an Audio object, optional table of audio options, set below
+ * creates an Audio object, optional table of audio options, set below
 * audio:setFadeSpeed(value from FadeSpeed table)
 * audio:match(another audio handle)
 * audio.loop = true or false
 * audio.volume = 0 to 100
 * audio options:
-* loop  = true/false
-* volume = 0 to 100
+ * loop  = true/false
+ * volume = 0 to 100
+ * sync??
 
-## Video  (this is currently a mess, I basically have no information)
+## Video  (this is a mess, I basically have no information)
 * Video object = Video(auto,loop,sync)
 * Creates a Video object
 * loop  = true/false
@@ -242,6 +243,7 @@ o	    void update();
 o	
 
 ***
+
 ## Libraries in Dagon  
 Libraries in Dagon are for general non-object commands and use a '.' as the separator.  They can be accessed from anywhere.  
 The three libraries are 'cursor', 'effects' and 'config'

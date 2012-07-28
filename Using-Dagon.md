@@ -1,5 +1,5 @@
-* [[Scripting with LUA]]
-
 * [[Dagon Overview]]
+
+* [[Scripting with Dagon]]
 
 * [[Command Reference]]

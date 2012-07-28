@@ -61,20 +61,20 @@
  * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.
 
 ## Spot Object
-* Spot object = Spot(direction, Outline table, table of options)
+* Spot object = Spot(value from Spot direction table, Outline table, table of options)
  * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.  
- * Available directions:  
-   NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT     CURRENT uses direction ?
+ * Available directions:  (??? too many??? some have no equivalent cube face)
+   NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT  
  * Outline table = table of x,y coordinate pairs on a cube face to define the spot's clickable area.  
    Coordinates are with respect to the upper left corner of image.  
- * Example: {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  
+   _Example:_ {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  
     ??? What happens if the order is out of sequence and does not cleanly trace the outline?
  * ?? What are general spot options and how are they used?  
  *  auto = true/false  What does ‘auto’ mean?  
  * volume = 0 to 100  
  * ?? sync = true/false  What does ‘sync’ mean?  
  * loop = true/false    
-  Loops the attached video or audio??  
+   Loops the attached video or audio??  
 * type object = spot:attach(Spot type, filename or object)
  * ?? ‘type object’ is whatever the object type that was attached.
  * ?? Filename or object depends on what the Spot type was used

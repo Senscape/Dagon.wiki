@@ -246,7 +246,7 @@ o
 
 ## Libraries in Dagon  
 Libraries in Dagon are for general non-object commands and use a '.' as the separator.  They can be accessed from anywhere.  
-The three libraries are 'cursor', 'effects' and 'config'
+The three libraries are 'cursor', 'effects' and 'config'  
 * Cursor
  * cursor.load(type, “image filename”)
  * cursor.disable()

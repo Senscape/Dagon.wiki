@@ -308,9 +308,9 @@ All of these commands can be called from anywhere
 * feed(text, audio file or object?)
  * Causes a text message to appear on the screen, accompanied by the optional audio
 * sleep(timer value in seconds)
-*  Causes the player’s dog to fall asleep for the seconds indicated
+ * Causes the player’s dog to fall asleep for the seconds indicated
 * timer object = startTimer(seconds, loop option, function())
-*  Manually starts a new Timer with the given options and returns the Timer object for reference later.
+ * Manually starts a new Timer with the given options and returns the Timer object for reference later.
 * register(value from Event table, function())  
  * Sets up a function to be called whenever the event occurs
 * setFont(FEED,font filename, font size)     

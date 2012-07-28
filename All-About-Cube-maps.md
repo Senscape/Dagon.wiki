@@ -46,3 +46,5 @@ desired for players with powerful computers.
 * [[Using Vue d'Esprit to make cube maps]]
 
 * [[Using Thea to create cube maps]]
+
+[top][All about cube maps]

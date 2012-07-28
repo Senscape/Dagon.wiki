@@ -82,7 +82,7 @@ So, with your camera positioned, you rotate the camera to North and make the fir
 Some "postwork" can be done in Dagon with shaders.  Blur/Noise, Fog (z-buffer), Nervous, and Depth-of-field are currently being developed.  Shaders for retina response and underwater effects have also been proposed as have many others.  However, you'll probably want to do some postwork on your images in an image editor, such as Adobe Photoshop, GIMP, or one of the Corel editors.  I usually use Corel Photopaint X4 for postwork.  I would strongly recommend that you work on <em>copies</em> if your original renderings.  As long as the changes to the images are done consistently with the same settings used for each of the six sides of the cube filters, I have found that images altered with brightness, contrast, hue, gamma, intensity, and tone filters do not cause seams to appear when the node is viewed in Dagon.</p>
 <br>
 <big><b>CONVERTING THE IMAGES TO TEX FORMAT:</b></big><br>
-Copy your images into a folder that also contains the image converter utility (<i>ksconvert.exe</i>), which comes from Senscape.  NigeC has made a neat BAT file (<i>MyFiles.bat</i>) that will convert a batch of TGAs to TEX very quickly.  It requires that you have the file <i>SDL.dll</i> in the same folder.  <i>MyFiles.bat</i> is a simple text file that you'll need to alter for each batch of TGAs that you convert.  You do this by changing the path to your folder containing your TGAs and listing the node names plus the extension used.</p> 
+Download and unzip the needed file, available <a href=http://www.realmsforge.com/convert_to_TEX.zip>here</a>. Copy your images into a folder that also contains the image converter utility,<i>ksconvert.exe</i>.  NigeC has made a neat BAT file (<i>MyFiles.bat</i>) that will convert a batch of TGAs to TEX very quickly.  It requires that you have the file <i>SDL.dll</i> in the same folder.  <i>MyFiles.bat</i> is a simple text file that you'll need to alter for each batch of TGAs that you convert.  You do this by changing the path to your folder containing your TGAs and listing the node names plus the extension used.</p> 
 
 <p><b>example:</b><br> 
 <code> 
@@ -98,10 +98,11 @@ ksconvert Office1 tga<br>
 ksconvert Office2 tga<br>
 </code></p>
 
-<p>Once you've made the changes, save the BAT file in the same folder that contains your TGAs, <i>SDL.dll</i>, and the <i>ksconvert.exe</i> file.  I rename each altered BAT file in case I change anything and want to rerun the file later.  To convert the TGAs, just double click the BAT file.  A pop-up will show the progress of the conversions.  The TEX files will be created in the same folder and can then be moved to the <i>Catalog</i> folder of your game.</p>
+<p>Once you've made the changes, save the BAT file in the same folder that contains your TGAs, <i>SDL.dll</i>, and the <i>ksconvert.exe</i> file.  I rename each altered BAT file in case I change anything and want to rerun the file later.  To convert the TGAs, just double click the BAT file.  A pop-up will show the progress of the conversions.  The TEX files will be created in the same folder and can then be moved to the <i>Resources/Nodes</i> folder of your game.</p>
 
 <p>That's it!  I hope this was helpful.<br>
-~Imari, 2-27-2012</p>
+~Imari, 2-27-2012
+edited  7-28-2012</p>
 
 
 </BODY>

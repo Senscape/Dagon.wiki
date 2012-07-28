@@ -3,7 +3,7 @@
 # Object List – Specific to the Dagon Engine  
 ## General to all Objects  
 * object:setFadeLevel(??)
- * Causes error as described..
+ * Causes error as described
 * object:setFadeSpeed(speed)
  * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}
 * object:setName(“name”)

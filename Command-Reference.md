@@ -62,7 +62,7 @@
 
 ## Spot Object
 * Spot object = Spot(direction, Outline table, table of options)
- * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.
+ * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.  
  * Available directions:  
    NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT     CURRENT uses direction ?
  * Outline table = table of x,y coordinate pairs on a cube face to define the spot's clickable area.  

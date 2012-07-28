@@ -1,3 +1,5 @@
+[top]
+
 Each 'node' in Dagon represents a view in the game.  The view can be either a single view (sometimes called a 'zoom'), or a full panorama the user can interactively pan around using the mouse.
 
 A panoramic image (or set of images) assumes the viewer is at a particular location. Their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.
@@ -47,4 +49,4 @@ desired for players with powerful computers.
 
 * [[Using Thea to create cube maps]]
 
-[top][All about cube maps]
+* [[Making bundled .tex files with KSConvert Utility]]

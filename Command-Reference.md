@@ -69,12 +69,12 @@
    Coordinates are with respect to the upper left corner of image.  
  * Example: {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  
     ??? What happens if the order is out of sequence and does not cleanly trace the outline?
- * ?? What are general spot options and how are they used?
- * auto = true/false  What does ‘auto’ mean?
- * volume = 0 to 100
- * ?? sync = true/false  What does ‘sync’ mean?
- * loop = true/false  
-  Loops the attached video or audio??
+ * ?? What are general spot options and how are they used?  
+ *  auto = true/false  What does ‘auto’ mean?  
+ * volume = 0 to 100  
+ * ?? sync = true/false  What does ‘sync’ mean?  
+ * loop = true/false    
+  Loops the attached video or audio??  
 * type object = spot:attach(Spot type, filename or object)
  * ?? ‘type object’ is whatever the object type that was attached.
  * ?? Filename or object depends on what the Spot type was used

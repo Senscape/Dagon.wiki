@@ -93,3 +93,11 @@ Details of how audio is used in specific situations is fully described in the re
 Without control over time, a game would be totally lax and only react to the player, never taking action on its own.  No spontaneous sounds, no way for the game to bring a real-time dimension to the experience.
 More later....
 
+***
+
+To extend the power of Dagon AND allow would-be game designers more flexibility to customize their games, there are some pre-rolled LUA modules that can be used as-is or modified as desired.  
+These are described in the [[Scripting for Dagon]] section.
+* Pre-built LUA Modules for Dagon  
+ * The Inventory - things you can take and break
+ * The Feeds database - talk, talk, talk!
+ * The Journal - writing down your thoughts, like everybody did before 1900

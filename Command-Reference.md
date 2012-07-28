@@ -2,12 +2,12 @@
 
 # Object List – Specific to the Dagon Engine  
 ## General to all Objects  
-* object:setFadeLevel(??)  
- * Causes error as described..  
-* object:setFadeSpeed(speed)  
- * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}  
-* object:setName(“name”)  
-* object:setDefaultFadeLevel(??)  
+* object:setFadeLevel(??)
+ * Causes error as described..
+* object:setFadeSpeed(speed)
+ * speed is one of the following {SLOWEST, SLOW,FAST,FASTEST}
+* object:setName(“name”)
+* object:setDefaultFadeLevel(??)
 ## Room Object    
 * room "room.lua"  
  * Creates a Room object and adds all the nodes in that room file.  The string parameter is a .lua filename defining the room.  Creates the object on the first call, but only references on later calls.  

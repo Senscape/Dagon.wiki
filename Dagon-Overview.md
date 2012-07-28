@@ -29,7 +29,7 @@ The Environment described above is intended to describe the virtual world of the
 But games need graphics strictly limited to the computers display screen, which is where the 2D graphics library comes into play.  
 These are used to overlay flat elements that stick with the screen and do not move with the environment.  They can also be visualized as a hierarchy of elements, though not as complicated as the environment graphics.  
 
-_Overlays -> Images -> Buttons_  
+_Overlays -> Images & Buttons_  
 * **Overlays** are simply containers for collections of Images and Buttons.  They can be moved about the screen, or turned off or on.  Any Images or Buttons assigned to an overlay will move with it.  They have no visibility or size themselves, but are more like an invisible hand.  Moving the overlay will move all of its collection.  Disabling an overlay will make all of its elements disappear.
 
 * **Images** are simply 2D pictures used to show graphical elements. They can be turned on or off, moved about (relative to its parent overlay), layered on top of each other, caused to fade in or out, and that is about it.

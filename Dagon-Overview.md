@@ -96,5 +96,5 @@ More later....
 ***
 
 ## Modules  
-To extend the power of Dagon AND allow would-be game designers more flexibility to customize their games, there are some pre-rolled LUA modules that can be used as-is or modified as desired.  
+To extend the power of Dagon and allow would-be game designers more flexibility to customize their games, there are some pre-rolled LUA modules that can be used as-is or modified as desired.  
 These are described in the [[Scripting with Dagon]] section.

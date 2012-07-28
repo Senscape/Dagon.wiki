@@ -4,7 +4,7 @@
 
 ## General to all Objects  
 * object:setFadeLevel(??)
- * Not tested...
+ * Not tested...        
 * object:setFadeSpeed(speed)
  * speed is one of the following {SLOWEST,SLOW,FAST,FASTEST}
 * object:setName(“name”)
@@ -155,7 +155,7 @@
 
 * ## Button  
 * button object = Button(x pos, y pos, x size, y size)  
- * position is relative to containing overlay  
+   * position is relative to containing overlay  
  * size is in screen pixels  
 * button:setAction(type, function object)  
  * type of behavior when clicked  
@@ -292,8 +292,11 @@ Many of these can read, not tested though..
  * config.showSpots = true/false  
  * config.texCompression = ???  
  * config.scare = ???  
- * config.setTexExtension = “ext”    
- Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’  
+ * config.setTexExtension = “ext”  
+ Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’ 
+ * config.bundleEnabled = true/false  
+ Set to false using bundled files, otherwise it defaults to true for .tex bundles.    
+ 
 
 ## Top-Level Dagon Commands   
 All of these commands can be called from anywhere  

@@ -35,7 +35,11 @@
 
 ## Node Object  
 * Node object = Node(“name", "description")  
- * 'name' is the exact filename, without suffix, of the *.tex file packed with 6 cube-face images.  
+ * 'name' is the exact filename, without suffix, of the *.tex file packed with 6 cube-face images.
+ * if 'bundleEnabled = false' is set in Dagon.cfg, 6 individual image files will be loaded as follows:  
+   In Dagon.cfg you must also set texTextension = "jpg", "png" or "tga", whatever your files are.  
+   Files should be in the Resources/Nodes folder.  
+   Each file name should be the form "name001" for the north cube face, "name002" for the east face, etc.  (1-6 correspond to N,E,S,W,U,D)
  * See Node Textures for details.  
  * Default location for the 'name' files: project/Resources/Nodes folder  
  * 'description' is a text that can be used for whatever (?)  
@@ -281,7 +285,7 @@ Many of these can read, not tested though..
  * config.showSplash = true/false  
  * config.verticalSync = true/false  
  * config.antialiasing = true/false  
- * config.autopaths = ???  
+ * config.autopaths = true/false...defaults to true, see structure elsewhere.  False looks everywhere in Resources folder ??  
  * config.autorun = true/false  
  * config.displayDepth = ???  
  * config.dust = ?  
@@ -290,12 +294,12 @@ Many of these can read, not tested though..
  * config.mute = true/false  
  * config.showHelpers = true/false  
  * config.showSpots = true/false  
- * config.texCompression = ???  
+ * config.texCompression = true/false...speeds things up, although bundled textures must be 'true'??  
  * config.scare = ???  
  * config.setTexExtension = “ext”  
- Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’ 
+ Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’ or 'jpg'
  * config.bundleEnabled = true/false  
- Set to false using bundled files, otherwise it defaults to true for .tex bundles.    
+ Set to false using individual files, otherwise it defaults to true for .tex bundles.    
  
 
 ## Top-Level Dagon Commands   
@@ -339,7 +343,7 @@ All of these commands can be called from anywhere
  * Resources/Nodes  	-image files for cube faces  
  * Rooms/   		-all the lua files that create rooms  
  * Resources/Video  	-video files  
- * must provide paths if false..  
+ * must provide paths if false..  (how?)
 * autorun = true/false  
  * will cause Dagon to not run, what is the use?  
 * controlMode = FIXED, DRAG, OR FREE  
@@ -369,9 +373,11 @@ All of these commands can be called from anywhere
 * showSplash = true/false  
  * pre-game splash screen  
 * texCompression = true/false  
- * indicates whether node image files are stored compressed?  
+ * speeds up image loading when changing nodes, at the cost of image quality 
 * texExtension = “tex”, “png”, or “tga”  not implemented yet????  
- * extension used when hunting for node image files  
+ * extension used when hunting for node image files (defaults to bundled .tex files)  
+* bundleEnabled = true/false  
+ * set to false to use individual node texture images
 * verticalSync = true/false  
  * limits screen update rate to (usually) 60 frames/sec.  Stops visual glitches.  
 

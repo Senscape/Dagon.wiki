@@ -272,8 +272,8 @@ These effects take effect immediately.  Need info on some of the accepted ranges
  * effects.sepia = 0 to 100  
 
 * Engine Configuration  
-General configuration of the engine.  At least some of these will have no effect after the first script is called and must be preset in Dagon.cfg.  (needs testing)  
-Many of these can read, not tested though..  
+General configuration of the engine.  At least some of these will have no effect after the first script is called and must set as describe for the Dagon.cfg file.  (needs testing)  
+Many of these can be read, not tested though..  
  * config.controlMode = value from Control Mode table  
  * config.debugMode = true/false  
  * config.displayWidth = number of pixels  
@@ -281,11 +281,9 @@ Many of these can read, not tested though..
  * config.effects = true/false  
  * config.fullScreen = true/false  
  * config.log = true/false  
- * config.script = name of first LUA file executed, as in “Asylum”, no extension, in same directory as Dagon.exe  
  * config.showSplash = true/false  
  * config.verticalSync = true/false  
- * config.antialiasing = true/false  
- * config.autopaths = true/false...defaults to true, see structure elsewhere.  False looks everywhere in Resources folder ??  
+ * config.antialiasing = true/false   
  * config.autorun = true/false  
  * config.displayDepth = ???  
  * config.dust = ?  
@@ -294,12 +292,7 @@ Many of these can read, not tested though..
  * config.mute = true/false  
  * config.showHelpers = true/false  
  * config.showSpots = true/false  
- * config.texCompression = true/false...speeds things up, although bundled textures must be 'true'??  
- * config.scare = ???  
- * config.setTexExtension = “ext”  
- Default is ‘tex’ for bundled, unbundled can be ‘png’ or ‘tga’ or 'jpg'
- * config.bundleEnabled = true/false  
- Set to false using individual files, otherwise it defaults to true for .tex bundles.    
+ * config.scare = ???
  
 
 ## Top-Level Dagon Commands   
@@ -374,7 +367,7 @@ All of these commands can be called from anywhere
  * pre-game splash screen  
 * texCompression = true/false  
  * speeds up image loading when changing nodes, at the cost of image quality 
-* texExtension = “tex”, “png”, or “tga”  not implemented yet????  
+* texExtension = “tex”, “png”, or “tga”
  * extension used when hunting for node image files (defaults to bundled .tex files)  
 * bundleEnabled = true/false  
  * set to false to use individual node texture images

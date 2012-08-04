@@ -388,7 +388,8 @@ Tables used by Dagon
  * LEAVE_ROOM...not implemented  
  * PRE_RENDER...not implemented???  
  * POST_RENDER...occurs after every screen graphics update  
- * MOUSE_BUTTON...occurs whenever mouse button is clicked ???  
+ * is this still good?   MOUSE_BUTTON...occurs whenever mouse button is clicked ?
+ * MOUSE_RIGHT_BUTTON...occurs whenever the right mouse button is clicked 
  * MOUSE_MOVE....occurs whenever the mouse is moved (watch-me-saturate-my-CPU-mode)  
  * RESIZE...occurs whenever the display window has been resized  
 }  

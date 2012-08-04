@@ -4,23 +4,21 @@
 Dagon is for creating adventure games, and those can often be thought of as a collection of places to move between.
 From a certain perspective, there is a nesting of places in Dagon from largest to smallest:  
 
-_Rooms->Nodes->Zooms->Spots_  
+_Rooms->Nodes->Slides->Spots_  
 * **Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
 
 * **Nodes** are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
 
-* **Zooms** are a special category in Dagon.  They are the 2D equivalent of a Node.  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to ‘zoom’ in statically on a detail image in a node, although it’s possible to describe a game that navigates directly from one Zoom to another to mimic an old-fashioned point&click style game with no panoramic viewing at all.
-
-  * Zooms are NOT implemented yet.  In fact, the recent addition of a 2D graphic system could essentially replace the Zoom, although the developers may choose to create a more Node-oriented Zoom implementation separate from the 2D graphics.
+* **Slides** are a special category in Dagon.  They are the 2D equivalent of a Node but also have attributes of 2D Screen Graphics (more on that later).  Because they are simpler, they can have many of the same elements as a Node but not all.  They are listed here as ‘smaller’ than Nodes because they are often used to zoom in statically on a detail image in a node, although it’s possible to describe an entire game that navigates directly from one Slide to another to mimic an old-fashioned click & slide style game with no panoramic viewing at all.  Slides are also ideal for non-environment user interface backdrops for preferences and such. (See 2D Screen Graphics later)
 
 * **Spots** are very flexible and powerful.  Without spots a game would at most be nothing but a virtual tour of a static place, moving from one place to another.  
-A Spot is a region in the virtual display of the node that has an arbitrary shape to define a clickable-space.  
-A node can have an many spots are desired.  
-Spots roll-up a variety of things the designer might want to do with specific region of the virtual background.
+A Spot is a region in the virtual display of the node (or a region in a Slide image) that has an arbitrary shape to define a clickable-space or location for audio.  
+A node (or Slide) can have an many spots are desired.  
+Spots roll-up a variety of things the designer might want to do within a specific region of the virtual background or Slide image.
  * Spots have a clickable zone, with an arbitrary shape described by a closed outline of connected lines.
  * Spots can be given an action when clicked.  There are some pre-built actions, or custom script can be called.  
- * Spots can be used to change small areas (a static image) of the node background during game play.  
- * Spots can be used to animate small areas (a mini-video) of the node background during game play.  
+ * Spots can be used to change small areas (a static image) of the background during game play.  
+ * Spots can be used to animate small areas (a mini-video) of the background during game play.  
  * Spots can be used to locate a sound that moves with a panoramic node direction.  Spot audio files are always mono so that Dagon can pan it from speaker to speaker in sync with the view direction. 
  * Spots can be programmatically changed by the script to change behavior during play.  With mouse interaction alone, clicking on spots can define virtually the entire interaction of a game.  
 
@@ -29,7 +27,11 @@ The Environment described above is intended to describe the virtual world of the
 But games need graphics strictly limited to the computers display screen, which is where the 2D graphics library comes into play.  
 These are used to overlay flat elements that stick with the screen and do not move with the environment.  They can also be visualized as a hierarchy of elements, though not as complicated as the environment graphics.  
 
-_Overlays -> Images & Buttons_  
+_Slides -> Overlays -> Images & Buttons_  
+* **Slides** were described previously for in-game elements that need a 2D touch, but can also provide a 2D background for menus,  preferences, credits, logos, etc.  Because they overlap functions with in-game context and all they offer (node jumping, etc), they can be used to build, for example, a jump-map to anywhere in the environment without the use of overlays or buttons.  
+
+The key similarity between the Node and Slide is that both provide the ultimate background.  If 2D elements need to be _overlayed_ onto these (still visible and active) backgrounds, then use Overlays, Images and Buttons.
+
 * **Overlays** are simply containers for collections of Images and Buttons.  They can be moved about the screen, or turned off or on.  Any Images or Buttons assigned to an overlay will move with it.  They have no visibility or size themselves, but are more like an invisible hand.  Moving the overlay will move all of its collection.  Disabling an overlay will make all of its elements disappear.
 
 * **Images** are simply 2D pictures used to show graphical elements. They can be turned on or off, moved about (relative to its parent overlay), layered on top of each other, caused to fade in or out, and that is about it.

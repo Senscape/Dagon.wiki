@@ -292,7 +292,9 @@ Many of these can be read, not tested though..
  * config.mute = true/false  
  * config.showHelpers = true/false  
  * config.showSpots = true/false  
- * config.scare = ???
+ * config.scare = ???  
+ * config.breath = true/false ....gives camera a breathing movement
+ * config.walk = true/false ....gives camera a bob during node transitions
  
 
 ## Top-Level Dagon Commands   

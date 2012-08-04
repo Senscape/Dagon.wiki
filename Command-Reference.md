@@ -66,6 +66,14 @@
 * node:setDefaultFootstep(Audio object or audio filename?)  
  * Sets the default footstep sound when movement occurs.  Overrides any default sound set for the current room.  
 
+## Slide object
+* Slide object = Slide("picture filename", "description")
+ * Slide objects are similar to Node objects with most of the same capabilities with exceptions:  
+   - The spot outline table is in image coordinates, not cube face.
+   - No autolinking (??)
+   - Transition styles ???  Fade speeds?
+   - currentNode() command returns the picture filename
+
 ## Spot Object  
 * Spot object = Spot(value from Spot direction table, Outline table, table of options)  
  * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.    
@@ -112,7 +120,7 @@
  * FEED   
    Attaches a Feed function to the spot.  Feed adds text to the bottom of the screen using the Feed() function, which is not in the Engine but a script module.  (need to add what info follows the keyword)  
 * SWITCH  
- * Attaches the room/node switch() command to the spot.  
+ * Attaches the room/node/slide switch() command to the spot.  
 * FUNCTION  
  * Attaches a custom user-defined function to the spot.  
 
@@ -204,7 +212,7 @@
 
 ## Audio  
 * audio object = Audio(filename, [table of audio options])  
- * creates an Audio object, optional table of audio options, set below  
+ * creates an Audio object, optional table of audio options, see below  
 * audio:setFadeSpeed(value from FadeSpeed table)  
 * audio:match(another audio handle)  
 * audio.loop = true or false  
@@ -303,7 +311,7 @@ Many of these can be read, not tested though..
 ## Top-Level Dagon Commands   
 All of these commands can be called from anywhere  
 * Node object = currentNode()  
- * Returns the current Node object occupied  
+ * Returns the current Node object occupied, or picture filename if in a Slide 
 * Room object = currentRoom()  
  * Returns the current Room object occupied  
 * play(filename)  
@@ -345,7 +353,7 @@ All of these commands can be called from anywhere
 * autorun = true/false  
  * will cause Dagon to not run, what is the use?  
 * controlMode = FIXED, DRAG, OR FREE  
- * sets control method with mouse.  FIXED is no control right now.  
+ * sets control method with mouse. 
 * debugMode = true/false  
  * enables debug HUD and console  
 * displayWidth = size in pixels  
@@ -365,7 +373,7 @@ All of these commands can be called from anywhere
 * script = "filename" where filename is initial *.lua file that is called.  
  * Must be in same folder as Dagon.exe  
 * showHelpers = true/false  
- * indicators to help find clickable spots  
+ * indicators to help find clickable spots  (for players)
 * shotSpots = true/false  
  * spot region highlighting (for developers)  
 * showSplash = true/false  

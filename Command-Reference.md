@@ -77,8 +77,8 @@
    _Example:_ {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.
    _Example:_ {x1,y1} would indicate location of an audio source.  It will pan with the camera.  
     ??? What happens if the order is out of sequence and does not cleanly trace the outline?  
- * Because Spots can contain a number of object types: audio, feed, video, etc, then the table of options can contain any combination of values intended for an object that is or will be attached.  Otherwise they are ignored.   
- *  auto = true/false  What does ‘auto’ mean?    
+ * Because Spots can contain a number of object types: audio, feed, video, etc, then the table of options can contain any combination of values intended for an object that is or will be attached.  Otherwise they are ignored.  These values become the default value for attached objects unless the attached objects themselves have had an option set.
+ * auto = true/false  What does ‘auto’ mean?    
  * volume = 0 to 100  
  * ?? sync = true/false  What does ‘sync’ mean?  
  * loop = true/false    

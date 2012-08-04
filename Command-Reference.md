@@ -48,14 +48,14 @@
  * sets or changes the node’s description text.  Used whenever a short description text is needed.  
 * Text = node:description()  
  * Get the node’s description  
-* node:link(table of direction values = node object)  
+* node:link(table of autolink directions = node objects)  
  * This is a shortcut method that allows general mouse-click navigation without explicitly adding spots.  
  * example: node:link({N=node1, S=node3, etc}).....note the brackets  
- * Available direction values {N,S,E,W, U,D,NE,SE,NW,SW}.....(the order does not matter)  
+ * Available direction values {N,S,E,W,U,D,NE,SE,NW,SW}.....(the order does not matter)  
 * Spot object = node:addSpot(Spot object))  
  * Adds a spot to the node.  Spot details are specified within the Spot object.  See Spot object for details.   
 * node:disable()  
- * Turns off the mouse interaction and cursor disappears (?)  
+ * Turns off the mouse interaction, cursor disappears, and node background and audio are blanked.  
 * node object = currentNode()  
  * Returns the current Node being occupied.  
 * timer object = node:startTimer(seconds, loop option, function())  
@@ -69,13 +69,15 @@
 ## Spot Object  
 * Spot object = Spot(value from Spot direction table, Outline table, table of options)  
  * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.    
- * Available directions:  (??? too many??? some have no equivalent cube face)  
-   NORTH, EAST, WEST,  SOUTH, UP , DOWN, NORTHEAST, SOUTHEAST, NORTHWEST, SOUTHWEST, CURRENT    
- * Outline table = table of x,y coordinate pairs on a cube face to define the spot's clickable area.    
-   Coordinates are with respect to the upper left corner of image.    
-   _Example:_ {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.  
+ * Available directions:  (??? limited to the cube faces?)  
+   NORTH, EAST, WEST, SOUTH, UP, DOWN  
+ * Outline table = table of x,y coordinate pairs on a cube face to define the spot's location and shape.    
+   Coordinates are with respect to the upper left corner of cube face.  
+   Note that Spots with audio objects will place them at the first coordinate pair specified.    
+   _Example:_ {x1,y1,x2,y2,x3,y3, x4,y4} would make a 4-sided block.
+   _Example:_ {x1,y1} would indicate location of an audio source.  It will pan with the camera.  
     ??? What happens if the order is out of sequence and does not cleanly trace the outline?  
- * ?? What are general spot options and how are they used?    
+ * Because Spots can contain a number of object types: audio, feed, video, etc, then the table of options can contain any combination of values intended for an object that is or will be attached.  Otherwise they are ignored.   
  *  auto = true/false  What does ‘auto’ mean?    
  * volume = 0 to 100  
  * ?? sync = true/false  What does ‘sync’ mean?  
@@ -102,11 +104,11 @@
  * Returns whether a spot is playing.  Need definition of what a ‘playing spot’ means.  
 * Spot types:  
  * AUDIO    
-   Attaches an audio object to the spot (need to add what info follows the keyword)  
+   Attaches an audio object to the spot, see audio objects for options than can follow.  
  * VIDEO    
-   Attaches a video object to the spot (need to add what info follows the keyword)  
+   Attaches a video object to the spot, see audio objects for options than can follow. 
  * IMAGE   
-   Attaches an image to the spot (need to add what info follows the keyword)  
+   Attaches an image to the spot, see audio objects for options than can follow.  
  * FEED   
    Attaches a Feed function to the spot.  Feed adds text to the bottom of the screen using the Feed() function, which is not in the Engine but a script module.  (need to add what info follows the keyword)  
 * SWITCH  

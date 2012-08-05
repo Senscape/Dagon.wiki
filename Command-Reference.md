@@ -14,13 +14,13 @@
 
 ## Room Object  
 * room "name"  
-  * Creates a Room object and builds up all the nodes in that room file.  Creates the object on the first call, but only references on later calls.  
+  * Creates a Room object and builds up all the Nodes and Slides in that room file.  Creates the objects on the first call, but only references on later calls.  
   * 'name' is both the name of a .lua file and defines the name of the room being created.  
   * The default location for all room files is project/Rooms folder.  
   * This is one of the few Dagon instructions that doesn't seem to conform to any LUA interpretation.  
   * Rooms are top-level objects but are not directly visible as they have no graphics of their own.  
-  * All nodes that are created must be done so inside a room file. 
-  * If a room file needs to reference something from another room file, use the room "name" command at the beginning of the file.  This will cause _that_ room to be loaded first, if not already loaded. Already loaded rooms will not be duplicated.
+  * All Nodes or Slides that are created must be done so inside a room file.
+  * If a room file needs to reference something from another room file, use the _room "name"_ command at the beginning of the file.  This will cause _that_ room to be loaded first, if not already loaded. Already loaded rooms will not be duplicated.
 
 * Audio object = room:addAudio(Audio object)  
  * Adds an audio object to a room.  Could be a music layer or a sound effect.  Audio added to a room will play when the room is occupied, unless it is turned off.  See Audio objects for dealing with the details.  
@@ -48,7 +48,7 @@
  * sets or changes the node’s description text.  Used whenever a short description text is needed.  
 * Text = node:description()  
  * Get the node’s description  
-* node:link(table of autolink directions = node objects)  
+* node:link(table of autolink directions = node (or slide?) objects)  
  * This is a shortcut method that allows general mouse-click navigation without explicitly adding spots.  
  * example: node:link({N=node1, S=node3, etc}).....note the brackets  
  * Available direction values {N,S,E,W,U,D,NE,SE,NW,SW}.....(the order does not matter)  

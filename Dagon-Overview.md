@@ -68,11 +68,11 @@ For dialogue, thoughts, reminders, or any kind of need to display text, there is
 
 To bring it all together, here is an illustration of how the various elements are related:
 
-![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/NestingOfLocations.jpg)
+![Nesting of Locations in Dagon](https://github.com/downloads/Senscape/Dagon/Dagon_NestingOfLocations.jpg)
 
 This illustration describes how the various graphical elements are stacked up according to how they are seen:
 
-![Visual Layers](https://github.com/downloads/Senscape/Dagon/VisualLayers.jpg)
+![Visual Layers](https://github.com/downloads/Senscape/Dagon/Dagon_VisualLayers.jpg)
 
 ## Audio
 A game wouldn't be any good without sound and Dagon has a simple system for adding as much sound as you want.

@@ -5,7 +5,7 @@ Dagon is for creating adventure games, and those can often be thought of as a co
 From a certain perspective, there is a nesting of places in Dagon from largest to smallest:  
 
 _Rooms->Nodes->Slides->Spots_  
-* **Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of nodes, their own timers to spontaneously trigger things, and that is about it.
+* **Rooms** contain the largest regions and have the least detail.  They can be assigned sounds, a collection of Nodes or Slides, their own timers to spontaneously trigger things, and that is about it.
 
 * **Nodes** are the heart of Dagon.  Nodes must always be created inside a room.  The panoramic display can only show Nodes.  They can be assigned many things like sounds, timed events, mini-images, mini-video patches, various cursor images, spots, etc.  All of these elements are tied to the panoramic viewer that is the core display element of Dagon.
 
@@ -30,7 +30,7 @@ These are used to overlay flat elements that stick with the screen and do not mo
 _Slides -> Overlays -> Images & Buttons_  
 * **Slides** were described previously for in-game elements that need a 2D touch, but can also provide a 2D background for menus,  preferences, credits, logos, etc.  Because they overlap functions with in-game context and all they offer (node jumping, etc), they can be used to build, for example, a jump-map to anywhere in the environment without the use of overlays or buttons.  
 
-The key similarity between the Node and Slide is that both provide the ultimate background.  If 2D elements need to be _overlayed_ onto these (still visible and active) backgrounds, then use Overlays, Images and Buttons.
+The key similarity between the Node and Slide is that both provide the ultimate background.  If 2D elements need to be _overlayed_ onto these (still visible and active) backgrounds, then use Overlays, Images and Buttons.  Also worth remembering  is that Screen FX (but not Camera FX) will overlay a Slide image, which would generally not be desired for menus and such.
 
 * **Overlays** are simply containers for collections of Images and Buttons.  They can be moved about the screen, or turned off or on.  Any Images or Buttons assigned to an overlay will move with it.  They have no visibility or size themselves, but are more like an invisible hand.  Moving the overlay will move all of its collection.  Disabling an overlay will make all of its elements disappear.
 
@@ -61,10 +61,10 @@ Some examples of common game elements that would use these elements:
  * A heads-up-display with scores, icons, etc like World of Warcraft.
 
 ## Screen Effects  
-Screen effects cover the entire screen of the node display (not the 2D graphics) and provide various visual distortions, movement or brightness/color changes as desired.  Some of them affect the screen pixels individually, like noise or brightness changes, and some of them affect the player's view, causing special motions like wobbling or involuntary 'scared' movements.
+Screen effects cover the entire screen of the node display (not the 2D graphics) and provide various visual distortions, movement or brightness/color changes as desired.  Some of them affect the screen pixels individually, like noise or brightness changes, and some of them affect the player's view, causing special motions like breating or involuntary 'scared' movements.
 
 ## Screen Text
-For dialogue, thoughts, reminders, or any kind of need to display text, there is a system to manage libraries of text and display them or or any text sentence on the screen, at the bottom. Text scrolls up and fades out as it builds up.  The built-in 'Feed' system that manages the helps manage libraries of text also allow the simultaneous playing of a sound.  The intention is to both read and hear dialogue, although other uses like an audio 'stab' with certain alarming text are not forbidden.
+For dialogue, thoughts, reminders, or any kind of need to display text, there is a system to manage libraries of text and display them or or any text sentence on the screen, at the bottom. Text scrolls up and fades out as it builds up.  The built-in 'Feed' system that manages screen text also has libraries of text to manage dialogue, and also allows the simultaneous playing of a sound.  The intention is to both read and hear dialogue, although other uses like an audio 'stab' with certain alarming text is one idea.
 
 To bring it all together, here is an illustration of how the various elements are related:
 
@@ -82,7 +82,7 @@ A game wouldn't be any good without sound and Dagon has a simple system for addi
 Audio is always brought into the script as an 'Audio object'.
 * The Audio object can be ‘attached’ to almost anything so that it will have its own related sound(s).  
 * The same Audio 'object' is the basis for all sounds, be they voices, sound effects, music, background sounds, or user-interface feedback like beeps or clicks.  
-* Rooms, Nodes, Zooms and Spots can each have their own sounds.
+* Rooms, Nodes, Slides and Spots can each have their own sounds.
 * Rooms and Nodes can also have their own footstep sound for when movement occurs.  
 * Repetitive sounds can be triggered by Dagon timers or more sophisticated forms of script gymnastics.  
 * Music sounds can be triggered manually in the script, often in layers that can fade in or out as the scene requires.

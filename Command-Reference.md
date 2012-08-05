@@ -263,7 +263,7 @@ o
 
 ## Libraries in Dagon  
 Libraries in Dagon are for general non-object commands and use a '.' as the separator.  They can be accessed from anywhere.  
-The three libraries are 'cursor', 'effects' and 'config'  
+The four libraries are 'cursor', 'effects', 'config' and 'camera'  
 * Cursor  
  * cursor.load(type, “image filename”)  
  * cursor.disable()  
@@ -306,7 +306,11 @@ Many of these can be read, not tested though..
  * config.scare = ???  
  * config.breath = true/false ....gives camera a breathing movement
  * config.walk = true/false ....gives camera a bob during node transitions
- 
+
+* Camera Tools  
+Diverse set of tools that affect the viewport camera
+ * camera.fov = deg  .... sets the field-of-view in degrees.  Usable range is 5 to 165. Can also be read.
+
 
 ## Top-Level Dagon Commands   
 All of these commands can be called from anywhere  

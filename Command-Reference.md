@@ -1,5 +1,3 @@
-## This page is still in edit...bear with me
-
 # Object List – Specific to the Dagon Engine
 
 ## General to all Objects  

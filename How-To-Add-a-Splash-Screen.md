@@ -1,4 +1,3 @@
-
 **HOW TO ADD YOUR OWN SPLASH SCREEN**  
 
 (Dagon version 1.0.0.1013)  

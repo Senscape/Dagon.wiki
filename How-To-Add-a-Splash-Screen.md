@@ -1,5 +1,10 @@
-**HOW TO ADD YOUR OWN SPLASH SCREEN**
-(for Dagon version 1.0.0.1013)
+
+**HOW TO ADD YOUR OWN SPLASH SCREEN**  
+
+(Dagon version 1.0.0.1013)  
+
+
+
 
 All images for the introduction should be prefaced by "intro_", so name your splash screen image "intro_Splash.png" and put it in the Resources/images folder.
   
@@ -68,5 +73,7 @@ The Splash screen should play right after the Dagon intro screen and just before
 	    self.imgSplash:setPosition((config.displayWidth / 2) - (w / 2),
 		(config.displayHeight / 2) - (h / 2))
 		
-That's it.  Save your Intro module and run your Dagon.exe file.  You should see your splash screen play directly after the Dagon intro screen and it should fade away as your game's title appears.
+That's it.  Save your Intro module and run your Dagon.exe file.  You should see your splash screen play directly after the Dagon intro screen and it should fade away as your game's title appears.  
+  
+Imari, 8-11-2012
  		

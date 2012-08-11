@@ -24,7 +24,7 @@ The Splash screen should play right after the Dagon intro screen and just before
 	
 3.  You'll need to disable the logo's visibility, so that your splash screen shows up first.  To do this, add the line [code]self.imgLogo:disable()[/code] after the logo's image info so that it looks like this -  
 
-	``self.imgLogo = Image("intro_logo.png")
+    ``self.imgLogo = Image("intro_logo.png")
 	self.imgLogo:scale(0.5)
 	self.imgLogo:disable()``
 
@@ -57,7 +57,8 @@ The Splash screen should play right after the Dagon intro screen and just before
 				self.imgCredit1:fadeIn()`` -- and so on until all of your intro credit screens are entered into the timer.
 				
 7.  In the _Intro:resize_ function, add your splash screen and center it -  
-``function Intro:resize()
+  
+    ``function Intro:resize()
 	local w, h = 0
 
 	w, h = self.imgSplash:size()

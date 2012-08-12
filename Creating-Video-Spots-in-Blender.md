@@ -99,3 +99,4 @@ Blender has an ideal tool for this, the 'border' render command.   The mouse is 
 Right now a number of things have to be set in different locations throughout blender because the script has no panel of its own.
 Once a dedicated panel for the script is written, virtually everything can be done in one place, and the script can be used without interfering at all with the settings in Blender that might be set for other reasons.
 Right now the calculated spot coordinates are displayed in three different places because none of them are ideal!
+BTW, this is entirely compatible of generating spot images as well, although most of the important code will be irrelevant. The final version with the panel will have options to create a single spot image as well.

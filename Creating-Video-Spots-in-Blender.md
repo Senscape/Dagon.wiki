@@ -31,7 +31,7 @@ Blender has an ideal tool for this, the 'border' render command.   The mouse is 
  * When the animation is done, a final render of the first frame with overlayed Dagon coordinates will show in the Image Editor window.
  * Also, the open Render Properties->Stamp sub-panel will display a cut & paste-able snippet in the Note field.
 
-The Script
+**The Script**
 
 			#start - get access to render settings of current scene
 			myren = bpy.data.scenes[bpy.context.scene.name].render
@@ -94,3 +94,8 @@ The Script
 			bpy.ops.render.render(animation=False)
 			myren.stamp_note_text = "{"+str(script_x)+","+str(script_y)+"}"
 			myren.use_stamp = True
+
+### The Future
+Right now a number of things have to be set in different locations throughout blender because the script has no panel of its own.
+Once a dedicated panel for the script is written, virtually everything can be done in one place, and the script can be used without interfering at all with the settings in Blender that might be set for other reasons.
+Right now the calculated spot coordinates are displayed in three different places because none of them are ideal!

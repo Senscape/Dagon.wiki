@@ -15,10 +15,9 @@ How and where your files should be organized.
 
 * Built-in Dagon Commands  
   See the [[Command Reference]]
-* Pre-built LUA Modules for Dagon  
- * [[The Inventory]] - things you can take and break
- * [[The Feeds database]] - talk, talk, talk!
- * [[The Journal]] - recording your thoughts for later, like everybody did before 1900
+* Available Scripts 
+ * [[Pre-made Scripts]] - everything from snippets and examples to entire modules
+
 
 
 

@@ -15,7 +15,7 @@ How and where your files should be organized.
 
 * Built-in Dagon Commands
   See the [[Command Reference]]
-* Available Scripts
+* Available Scripts    
  * [[Pre-made Scripts]] - everything from snippets and examples to entire modules
 
 

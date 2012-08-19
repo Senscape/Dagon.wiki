@@ -44,6 +44,19 @@ For archival purposes I've pasted the script below.  It is in Python and won't r
 Actually, you can save it anywhere and use the 'Install Addon' button in User Preferences, but in the default scripts folder it will be automatically loaded when you start Blender.  
 Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' button is highlighted.  You will find it in the Render category.  Enable the check-button next to the excited-man icon and the Panel will load up in the 3D Viewport, Tools region.  You may have to scroll to see it.  
 
+### Issues  
+* THEORA video resolution must be in increments of 16 pixels.  After the the region is drawn with the mouse, the right and bottom edges are rounded to the closest 16 pixels.  You can see the change by clicking the button in Section 2 after drawing your box. Note that the POSITION is still accurate to one pixel, so the left and top edges will remain the same.  If for some reason the right or bottom edge does not adjust to a satisfactory position, use Ctrl-B to redraw the box in a slightly different position.
+* THEORA video doesn't seem to play back if one second or shorter. It may in Dagon but it doesn't in VLC.  
+* The direction text in the snippet ('NORTH', etc) will say 'n/a' if the camera is not using standard directions for rendering node-face textures.  
+These camera settings are:  
+direction, then x,y,z values  
+NORTH, 90,0,0  
+EAST, 90,0,-90  
+SOUTH, 90, 0, -180  
+WEST, 90,0, 90  
+UP, 180,0,0  
+DOWN, 0,0,0 
+
 **The Script**  
 		
 		#Make Dagon Spots V1 - Aug 18, 2012
@@ -465,15 +478,4 @@ Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' butto
 		if __name__ == "__main__":
 		    register()
 
-### Issues  
-* THEORA video resolution must be in increments of 16 pixels.  After the the region is drawn with the mouse, the right and bottom edges are rounded to the closest 16 pixels.  You can see the change by clicking the button in Section 2 after drawing your box. Note that the POSITION is still accurate to one pixel, so the left and top edges will remain the same.  If for some reason the right or bottom edge does not adjust to a satisfactory position, use Ctrl-B to redraw the box in a slightly different position.
-* THEORA video doesn't seem to play back if one second or shorter. It may in Dagon but it doesn't in VLC.  
-* The direction text in the snippet ('NORTH', etc) will say 'n/a' if the camera is not using standard directions for rendering node-face textures.  
-These camera settings are:  
-direction, then x,y,z values  
-NORTH, 90,0,0  
-EAST, 90,0,-90  
-SOUTH, 90, 0, -180  
-WEST, 90,0, 90  
-UP, 180,0,0  
-DOWN, 0,0,0  
+ 

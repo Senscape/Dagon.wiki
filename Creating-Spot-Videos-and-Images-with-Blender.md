@@ -1,6 +1,6 @@
 ### This is a Blender (ver 2.63) add-on to help create mini-videos.  
 ### What this script does  
-This script cuts outs out a mini-region of the camera's viewport and saves it as a video or image directly compatible for attaching to a Dagon spot.  It should be understood that to 'animate' a section of a node's background graphics, an overlayed video needs to come from the exact same rendering step, and placed in the correct location with respect to the face texture, or the video will not blend into the background properly.
+This script cuts out a mini-region of the camera's viewport and saves it as a video or image directly compatible for attaching to a Dagon spot.  It should be understood that to 'animate' a section of a node's background graphics, an overlayed video needs to come from the exact same rendering step, and placed in the correct location with respect to the face texture, or the video will not blend into the background properly.
 Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   The mouse is used to draw a frame within the camera viewport that defines a smaller region that can be rendered only.
 
 ### The intended workflow  
@@ -40,8 +40,9 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
 
 ## Installation  
 To use, first copy all the text in the below code-block, paste into a txt document and save into your scripts directory with the name 'render_MakeDagonSpots.py'.  
-(actually, there is big problem with doing it this way.  Python is very sensitive to tabs and indentations.  The script below has spaces because of this wiki, and if cut and pasted as-is, may not run.  The solution is to open a text editor in Blender, paste it in there, and in the menu->format, use the Convert to Tabs command.
-Then save it with the filename described above.  
+(actually, there is big problem with doing it this way.  Python is very sensitive to tabs and indentations.  The script below has spaces because of this wiki, and if cut and pasted as-is, will not run.  The icky solution is to open a text editor in Blender, paste it in there, highlight everything, hit shift-tab to remove the wiki indents, then in the menu->format, use the Convert to Tabs command.
+Then save it with the filename described above.
+The un-icky way is to download it from [here](https://5751c24c-a-62cb3a1a-s-sites.googlegroups.com).  The downside is that someday it will be automatically removed :)  
 
 Actually, you can save it anywhere and use the 'Install Addon' button in User Preferences, but in the default scripts folder it will be automatically loaded when you start Blender.  
 Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' button is highlighted.  You will find it in the Render category.  Enable the check-button next to the excited-man icon and the Panel will load up in the 3D Viewport, Tools region.  You may have to scroll to see it.  

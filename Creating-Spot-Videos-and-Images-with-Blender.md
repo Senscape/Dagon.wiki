@@ -5,6 +5,7 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
 
 ### The intended workflow  
 1. Use Blender to render out your face texture for a node.
+2. Set the camera to facing whichever face texture you want to capture a spot.
 2. Animate some element of your scene visible in the camera.
 3. Use this script to clip out the sub-region of the animated portion and save it for use in Dagon.
 

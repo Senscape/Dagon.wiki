@@ -16,7 +16,7 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
 * There are three boxes in the panel.  
  * **1. Set Options**  
    **Dagon Project:** set this folder to the location of your Dagon executable.  
-    Note that you MUST have the standard /Resources/Images and /Resources/Video subfolders
+    Note that you MUST have the standard /Resources/Images and /Resources/Video subfolders.  
    **Filename:** Set the filename for your spot, no extension.  
     Note that you MUST use characters compatible with your OS.  
    **Overwrite?**: Checkbox to prevent overwriting files.  Doesn't seem to work right now, always overwrites.  

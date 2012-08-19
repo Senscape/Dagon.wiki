@@ -1,4 +1,6 @@
 ### This is a Blender (ver 2.63) add-on to help create mini-videos.  
+[panel](https://www.dropbox.com/s/6b8h47tqttftuue/MakeDagonSpots.JPG)
+
 ### What this script does  
 This script cuts out a mini-region of the camera's viewport and saves it as a video or image directly compatible for attaching to a Dagon spot.  It should be understood that to 'animate' a section of a node's background graphics, an overlayed video needs to come from the exact same rendering step, and placed in the correct location with respect to the face texture, or the video will not blend into the background properly.
 Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   The mouse is used to draw a frame within the camera viewport that defines a smaller region that can be rendered only.

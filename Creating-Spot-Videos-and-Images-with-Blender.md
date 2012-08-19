@@ -15,22 +15,22 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
 * The Image Window is open to 'Render Result'.  Desirable but is not necessary.  
 * There are three boxes in the panel.  
  * **1. Set Options**  
-  * **Dagon Project:** set this folder to the location of your Dagon executable.  
+   **Dagon Project:** set this folder to the location of your Dagon executable.  
     Note that you MUST have the standard /Resources/Images and /Resources/Video subfolders
-  * **Filename:** Set the filename for your spot, no extension.  
+   **Filename:** Set the filename for your spot, no extension.  
     Note that you MUST use characters compatible with your OS.  
-  * **Overwrite?**: Checkbox to prevent overwriting files.  Doesn't seem to work right now, always overwrites.  
-  * **output:** Select the filetype of interest.  There are four options.  
+   **Overwrite?**: Checkbox to prevent overwriting files.  Doesn't seem to work right now, always overwrites.  
+   **output:** Select the filetype of interest.  There are four options.  
     * THEORA - Video compatible with the Dagon engine.  
     * UNCOMPRESSED AVI - Video with uncompressed frames, intended for post-processing and conversion to Theora elsewhere.  
     * TGA and PNG - Single image formats for Targa and PNG files respectively.  Selecting these will only render a single image.  
  * **2. Draw Region**  
-  * Click the button and the 3D Viewport camera will move to the active camera that should be aligned with one of your node cube-face renders.  
-  * With the mouse in the 3D view, hit 'Ctrl-B' and draw the region of your sub-image with the mouse.  
-  * If all you want is the coordinates for some reason, hit the button again and the Dagon Snippet field lower down will update. (right now I can't make it a live update)  
+   Click the button and the 3D Viewport camera will move to the active camera that should be aligned with one of your node cube-face renders.  
+   With the mouse in the 3D view, hit 'Ctrl-B' and draw the region of your sub-image with the mouse.  
+   If all you want is the coordinates for some reason, hit the button again and the Dagon Snippet field lower down will update. (right now I can't make it a live update)  
  * **3. Render and Save**  
-  * By now this section should be un-ghosted.  It will remain ghosted until all the above steps have been performed.  
-  * Click Render and Save  
+   By now this section should be un-ghosted.  It will remain ghosted until all the above steps have been performed.  
+   Click Render and Save  
    * Single images will save to the /Resources/Images folder  
    * Videos will save to the /Resources/Video folder  
    * The button will stay depressed until the render is finished.  You cannot abort right now.  You can monitor your render progress more closely if you toggle the system console open from the Help menu.  

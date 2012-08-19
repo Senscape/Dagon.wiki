@@ -21,9 +21,9 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
     Note that you MUST use characters compatible with your OS.  
    **Overwrite?**: Checkbox to prevent overwriting files.  Doesn't seem to work right now, always overwrites.  
    **output:** Select the filetype of interest.  There are four options.  
-    * THEORA - Video compatible with the Dagon engine.  
-    * UNCOMPRESSED AVI - Video with uncompressed frames, intended for post-processing and conversion to Theora elsewhere.  
-    * TGA and PNG - Single image formats for Targa and PNG files respectively.  Selecting these will only render a single image.  
+     THEORA - Video compatible with the Dagon engine.  
+     UNCOMPRESSED AVI - Video with uncompressed frames, intended for post-processing and conversion to Theora elsewhere.  
+     TGA and PNG - Single image formats for Targa and PNG files respectively.  Selecting these will only render a single image.  
  * **2. Draw Region**  
    Click the button and the 3D Viewport camera will move to the active camera that should be aligned with one of your node cube-face renders.  
    With the mouse in the 3D view, hit 'Ctrl-B' and draw the region of your sub-image with the mouse.  

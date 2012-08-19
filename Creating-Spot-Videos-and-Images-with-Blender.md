@@ -39,11 +39,8 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
   * For the most part, all settings in Blender should remain unchanged as they are saved and restored after the spot operation.  
 
 ## Installation  
-To use, first copy all the text in the below code-block, paste into a txt document and save into your scripts directory with the name 'render_MakeDagonSpots.py'.  
-(actually, there is big problem with doing it this way.  Python is very sensitive to tabs and indentations.  The script below has spaces because of this wiki, and if cut and pasted as-is, will not run.  The icky solution is to open a text editor in Blender, paste it in there, highlight everything, hit shift-tab to remove the wiki indents, then in the menu->format, use the Convert to Tabs command.
-Then save it with the filename described above.
-The un-icky way is to download it from [here](https://5751c24c-a-62cb3a1a-s-sites.googlegroups.com).  The downside is that someday it will be automatically removed :)  
-
+To use, download from [here](https://www.dropbox.com/s/9cq9rplfxo7qriv/render_MakeDagonSpot.py) and save into your scripts directory.  This is my personal Dropbox.
+For archival purposes I've pasted the script below.  It is in Python and won't run if copied from below because Python is uptight about indents and it's not possible to paste it in correctly in this wiki.  Pasting into blender and fixing it is possible without too much effort by someone familiar with Python.
 Actually, you can save it anywhere and use the 'Install Addon' button in User Preferences, but in the default scripts folder it will be automatically loaded when you start Blender.  
 Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' button is highlighted.  You will find it in the Render category.  Enable the check-button next to the excited-man icon and the Panel will load up in the 3D Viewport, Tools region.  You may have to scroll to see it.  
 

@@ -39,7 +39,7 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
   * The last window, Dagon Snippet, can be cut & pasted directly into your Dagon code.  Note that the position is based on the main render resolution settings in Blender, which should be the same as the node-face-texture the spot will overlay.
   * For the most part, all settings in Blender should remain unchanged as they are saved and restored after the spot operation.
 
-## Installatin
+## Installation
 To use, first copy all the text in the below code-block, paste into a txt document and save into your scripts directory with the name 'render_MakeDagonSpots.py'.
 (actually, there is big problem with doing it this way.  Python is very sensitive to tabs and indentations.  The script below has spaces because of this wiki, and if cut and pasted as-is, may not run.  The solution is to open a text editor in Blender, paste it in there, and in the menu->format, use the Convert to Tabs command.
 Then save it with the filename described above.

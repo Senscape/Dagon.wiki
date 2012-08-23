@@ -35,7 +35,8 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
    * Single images will save to the /Resources/Images folder  
    * Videos will save to the /Resources/Video folder  
    * The button will stay depressed until the render is finished.  You cannot abort right now.  You can monitor your render progress more closely if you toggle the system console open from the Help menu.  
-   * When the render is finished, a snapshot reference image with Dagon info is re-rendered (yeah, sorry) with overlayed information.  The image (jpeg) is displayed in the Render Result and also saved with the other file with the same name but '_ref' appended.  Once your project is complete you can just delete all the reference files.  For single images the ref image is the same except for overlayed info.  For videos the single image will represent the frame that the Timeline cursor happened to be at when rendering started.  This means you can choose which frame most clearly represents your video.  
+   * When the render is finished, a snapshot reference image with Dagon info is re-rendered (yeah, sorry) with overlayed information, ie direction, location, size.  
+  The image (jpeg) is displayed in the Render Result and also saved with the other file with the same name but '_ref' appended.  Once your project is complete you can just delete all the reference files.  For single images the ref image is the same except for overlayed info.  For videos the single image will represent the frame that the Timeline cursor happened to be at when rendering started.  This means you can choose which frame most clearly represents your video.  
   * The last window, Dagon Snippet, can be cut & pasted directly into your Dagon code.  Note that the position is based on the main render resolution settings in Blender, which should be the same as the node-face-texture the spot will overlay.  
   * For the most part, all settings in Blender should remain unchanged as they are saved and restored after the spot operation.  
 
@@ -47,6 +48,7 @@ Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' butto
 
 ### Issues  
 * THEORA video resolution must be in increments of 16 pixels.  After the the region is drawn with the mouse, the right and bottom edges are rounded to the closest 16 pixels.  You can see the change by clicking the button in Section 2 after drawing your box. Note that the POSITION is still accurate to one pixel, so the left and top edges will remain the same.  If for some reason the right or bottom edge does not adjust to a satisfactory position, use Ctrl-B to redraw the box in a slightly different position.  Eventually I will add controls to the panel to allow you to adjust the shown box without having to guess.  I don't have control over the mouse-drawing with Python.
+* Saving to AVI doesn't respect the spot dimensions, pondering solution....
 * THEORA video doesn't seem to play back if one second or shorter. It may in Dagon but it doesn't in VLC.  
 * The direction text in the snippet ('NORTH', etc) will say 'n/a' if the camera is not using standard directions for rendering node-face textures.  
 These camera settings are:  
@@ -69,24 +71,29 @@ DOWN, 0,0,0
 		#
 		#Go to user preferences->addons and navigate to Render category
 		#Enable 'Make Dagon Spots' addon.  Subpanel will appear in Tools panel.
+		#Version 1.0.1 fixes:
+		#-- path characters for non-windows
+		#-- bug when camera is not facing in perfect cube direction
+		#-- set output video size to modulo-16 (images are pixel perfect)
+		#-- trimmed and added size to stamp text, adjusted colors  
 		#
 		
 		bl_info = {
-		    "name": "Make Dagon Spots",
-		    "author": "Matthew Carson (shadowphile)",
-		    "version": (1, 0, 0),
-		    "blender": (2, 6, 3),
-		    "location": "View3D > Tools",
-		    "description": "Helps capture image and video spots for Dagon engine.",
-		    "warning": "",
-		    "wiki_url": "",
-		    "tracker_url": "",
-		    "category": "Render"}
+			"name": "Make Dagon Spots",
+			"author": "Matthew Carson (shadowphile)",
+			"version": (1, 0, 1),
+			"blender": (2, 6, 3),
+			"location": "View3D > Tools",
+			"description": "Helps capture image and video spots for Dagon engine.",
+			"warning": "AVI does not respect frame size",
+			"wiki_url": "",
+			"tracker_url": "",
+			"category": "Render"}
 		
 		
 		
 		if "bpy" in locals():
-		    import imp
+			import imp
 		
 		import bpy
 		import os
@@ -98,6 +105,7 @@ DOWN, 0,0,0
 		global box1,box2,box3
 		global dgcoor
 		global dgfold
+		global facedir
 		
 		CurVersion = "1.0"
 		bu_bor = False
@@ -110,373 +118,395 @@ DOWN, 0,0,0
 		dgcoor = '{}'
 		facedir = 'not'
 		
+		if 'Windows' in str(bpy.app.build_platform):
+			pathsep = "\\"
+		else:
+			pathsep = "/"
+		
 		bpy.types.Scene.txtFile = bpy.props.StringProperty(
-		        name="Dagon Project",
-		        description="Set to top level of the Dagon project",
-		        maxlen= 1024,
-		        subtype='DIR_PATH',
-		        default= '')
+				name="Dagon Project",
+				description="Set to top level of the Dagon project",
+				maxlen= 1024,
+				subtype='DIR_PATH',
+				default= '')
 		bpy.types.Scene.txtName = bpy.props.StringProperty(
-		        name="Filename",
-		        description="Name of file to save",
-		        maxlen= 1024,
-		        subtype='FILENAME',
-		        default= "")    
+				name="Filename",
+				description="Name of file to save",
+				maxlen= 1024,
+				subtype='FILENAME',
+				default= "")	
 		bpy.types.Scene.ovwrt = bpy.props.BoolProperty(
-		        name="Overwrite?",
-		        description="Overwrite if file already exists?",
-		        default= False)
+				name="Overwrite?",
+				description="Overwrite if file already exists?",
+				default= False)
 		bpy.types.Scene.type = bpy.props.EnumProperty(
-		        items = [("AVI_RAW","UNCOMPRESSED AVI","1"),
-		        ("THEORA","THEORA","2"),
-		        ("PNG","PNG","3"),
-		        ("TARGA","TGA","4")],
-		        name="output",
-		        description="AVI or THEORA for video/PNG or TARGA for image",
-		        default = "THEORA")
+				items = [("AVI_RAW","UNCOMPRESSED AVI","1"),
+				("THEORA","THEORA","2"),
+				("PNG","PNG","3"),
+				("TARGA","TGA","4")],
+				name="output",
+				description="AVI or THEORA for video/PNG or TARGA for image",
+				default = "THEORA")
 		bpy.types.Scene.coor = bpy.props.StringProperty(
-		        name="Dagon Snippet",
-		        description="Position in Dagon script",
-		        maxlen= 32,
-		        subtype='NONE',
-		        default= dgcoor)
+				name="Dagon Snippet",
+				description="Position in Dagon script",
+				maxlen= 32,
+				subtype='NONE',
+				default= dgcoor)
 		
 		
 		class MakeDagonSpotsPanel(bpy.types.Panel):
-		    bl_label = "Make Dagon Spots"
-		    bl_space_type = "VIEW_3D"
-		    bl_region_type = "TOOLS"
+			bl_label = "Make Dagon Spots"
+			bl_space_type = "VIEW_3D"
+			bl_region_type = "TOOLS"
 		
-		    def draw(self, context):
+			def draw(self, context):
 		
-		        global box1,box2,box3
-		        global box3en
-		        global drawcnt
-		        global dgfilepath
-		        global boxdrawn
-		        global dgfold
-		        global dgcoor
-		        
-		        scn = bpy.context.scene
-		        layout = self.layout
+				global box1,box2,box3
+				global box3en
+				global drawcnt
+				global dgfilepath
+				global boxdrawn
+				global dgfold
+				global dgcoor
+				
+				scn = bpy.context.scene
+				layout = self.layout
 		
-		        layout.label("Version " + str(CurVersion))
-		        col=layout.column()
-		        col.alignment = 'EXPAND'
-		        box1 = col.box()
-		        box1.label(text="1.  Set Options", icon='NONE')
-		        box1.prop(scn, "txtFile")   
-		        box1.prop(scn, "txtName")
-		        box1.prop(scn, "ovwrt")
-		        box1.prop(scn, "type")
-		        box2 = col.box()
-		        box2.label("2.  Draw Region")
-		        box2.operator("dms.draw", text="Click here first...")
-		        box2.label("..then Shift-B in the viewport to draw.")
-		        box3 = col.box()
-		        box3.label("3.  Render and Save")
-		        box3.operator("dms.render", text="Render and Save",icon='RENDER_ANIMATION')
+				layout.label("Version " + str(CurVersion))
+				col=layout.column()
+				col.alignment = 'EXPAND'
+				box1 = col.box()
+				box1.label(text="1.  Set Options", icon='NONE')
+				box1.prop(scn, "txtFile")   
+				box1.prop(scn, "txtName")
+				box1.prop(scn, "ovwrt")
+				box1.prop(scn, "type")
+				box2 = col.box()
+				box2.label("2.  Draw Region")
+				box2.operator("dms.draw", text="Click here first...")
+				box2.label("..then Shift-B in the viewport to draw.")
+				box3 = col.box()
+				box3.label("3.  Render and Save")
+				box3.operator("dms.render", text="Render and Save",icon='RENDER_ANIMATION')
 		
-		        #build up path and filename
-		        myscn = bpy.data.scenes[bpy.context.scene.name]
-		        myren = myscn.render
-		        if ((myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA')):
-		            dgfold = '\\Resources\\Video\\'
-		            if (myscn.type == 'AVI_RAW'):
-		                dgext = '.avi'
-		            else:
-		                dgext = '.ogv'
-		        else:
-		            dgfold = '\\Resources\\Images\\'
-		            if (myscn.type == 'PNG'):
-		                dgext = '.png'
-		            else:
-		                dgext = '.tga'  
-		        #check that path is valid Dagon folder (contains /Images and /Video subfolders)
-		        if myscn.txtFile != '':
-		            dgprojok = True
-		        #check that filename is not empty and is valid
-		        if myscn.txtName != '':
-		            #clean up name
-		            #myscn.txtName = "cleaned name" #bpy.path.clean_name(myscn.txtName, replace='_')
-		            dgnameok = True
-		        else:
-		            dgnameok = False
-		        
-		        dgfilepath = myscn.txtFile + dgfold + myscn.txtName + dgext
+				#build up path and filename
+				myscn = bpy.data.scenes[bpy.context.scene.name]
+				myren = myscn.render
+				if ((myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA')):
+					dgfold = 'Resources'+ pathsep + 'Video' + pathsep
+					if (myscn.type == 'AVI_RAW'):
+						dgext = '.avi'
+					else:
+						dgext = '.ogv'
+				else:
+					dgfold = 'Resources'+ pathsep + 'Images' + pathsep
+					if (myscn.type == 'PNG'):
+						dgext = '.png'
+					else:
+						dgext = '.tga'
 		
-		        #check conditions to enable rendering
-		        box3.enabled = boxdrawn and dgnameok and dgprojok
-		        box3.prop(scn, "coor")  
+				#check that path is valid Dagon folder (contains /Images and /Video subfolders)
+				if myscn.txtFile != '':
+					dgprojok = True
+				#check that filename is not empty and is valid
+				if myscn.txtName != '':
+					#clean up name
+					#myscn.txtName = "cleaned name" #bpy.path.clean_name(myscn.txtName, replace='_')
+					dgnameok = True
+				else:
+					dgnameok = False
+				
+				dgfilepath = myscn.txtFile + dgfold + myscn.txtName + dgext
+		
+				#check conditions to enable rendering
+				box3.enabled = boxdrawn and dgnameok and dgprojok
+				box3.prop(scn, "coor")  
 		
 		
 		class Draw(bpy.types.Operator):
-		    bl_idname = "dms.draw"
-		    bl_label = "draw region-->"
-		    bl_description = "Setup for drawing region"
+			bl_idname = "dms.draw"
+			bl_label = "draw region-->"
+			bl_description = "Setup for drawing region"
 		
-		    def invoke(self, context, event):
-		        
-		        DrawSpot()
+			def invoke(self, context, event):
+				
+				DrawSpot()
 		
-		        return {'FINISHED'}
+				return {'FINISHED'}
 		
 		class RendAndSave(bpy.types.Operator):
-		    bl_idname = "dms.render"
-		    bl_label = "Render and Save"
-		    bl_description = "Do render and save to file, display coordinates"
+			bl_idname = "dms.render"
+			bl_label = "Render and Save"
+			bl_description = "Do render and save to file, display coordinates"
 		
-		    def invoke(self, context, event):
-		        
-		        RenderSpot()
+			def invoke(self, context, event):
+				
+				RenderSpot()
 		
-		        return {'FINISHED'}
+				return {'FINISHED'}
 		
 		def DrawSpot():
-		    global bu_bor
-		    global bu_crop
-		    global boxdrawn
-		    global dgcoor
-		    global facedir
-		    myscn = bpy.data.scenes[bpy.context.scene.name]
-		    myren = myscn.render
+			global bu_bor
+			global bu_crop
+			global boxdrawn
+			global dgcoor
+			global facedir
+			myscn = bpy.data.scenes[bpy.context.scene.name]
+			myren = myscn.render
 		
-		    #backup settings before changing
-		    bu_bor = myren.use_border
-		    bu_crop = myren.use_crop_to_border
-		    myren.use_crop_to_border = True
-		    myren.use_border = True 
-		    #hack to keep camera from toggling away if already in CAMERA view   
-		    bpy.ops.view3d.viewnumpad(type='FRONT')  
-		    bpy.ops.view3d.viewnumpad(type='CAMERA')
+			#backup settings before changing
+			bu_bor = myren.use_border
+			bu_crop = myren.use_crop_to_border
+			myren.use_crop_to_border = True
+			myren.use_border = True 
+			#hack to keep camera from toggling away if already in CAMERA view   
+			bpy.ops.view3d.viewnumpad(type='FRONT')  
+			bpy.ops.view3d.viewnumpad(type='CAMERA')
 		
-		    #adjust the borders to pixels and the width/height to even-numbers
-		    for i in range(2):  #need to iterate twice to get it to settle
+			#adjust the borders to pixels and the width/height to even-numbers
+			for i in range(2):  #need to iterate twice to get it to settle
 		
-		        rx = myren.resolution_x
-		        ry = myren.resolution_y
-		           
-		        #adjust left and bottom edges to pixel
-		        left_x = int((((myren.border_min_x)*rx)+.5))/rx
-		        bottom_y = int((((myren.border_min_y)*ry)+.5))/ry
-		        myren.border_min_x = left_x
-		        myren.border_min_y = bottom_y
-		           
-		        #adjust right and top edges to even-numbered pixel
-		        spot_x = 16*int((((myren.border_max_x-left_x)*rx)+.5)/16)/rx
-		        spot_y = 16*int((((myren.border_max_y-bottom_y)*ry)+.5)/16)/ry
-		        myren.border_max_x = left_x+spot_x
-		        myren.border_max_y = bottom_y+spot_y
-		           
-		        #adjust for inverted Dagon/Blender origin
-		        script_x = int(left_x*rx)
-		        script_y = int(ry-((bottom_y+spot_y)*ry))
-		        spot_w = int(spot_x*rx)
-		        spot_h = int(spot_y*ry)
-		        dgcoor = "{"+str(script_x)+","+str(script_y)+"}"
-		    
+				rx = myren.resolution_x
+				ry = myren.resolution_y
+				   
+				#adjust left and bottom edges to pixel
+				left_x = int((((myren.border_min_x)*rx)+.5))/rx
+				bottom_y = int((((myren.border_min_y)*ry)+.5))/ry
+				myren.border_min_x = left_x
+				myren.border_min_y = bottom_y
+				   
+				if (myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA'):
+					#adjust width and height to modulo 16 pixel if video
+					spot_x = 16*int((((myren.border_max_x-left_x)*rx)+.5)/16)/rx
+					spot_y = 16*int((((myren.border_max_y-bottom_y)*ry)+.5)/16)/ry
+				else:
+					#adjust width and height to pixel
+					spot_x = int(((myren.border_max_x-left_x)*rx)+.5)/rx
+					spot_y = int(((myren.border_max_y-bottom_y)*ry)+.5)/ry			
+				myren.border_max_x = left_x+spot_x
+				myren.border_max_y = bottom_y+spot_y
+				   
+				#adjust for inverted Dagon/Blender origin
+				script_x = int(left_x*rx)
+				script_y = int(ry-((bottom_y+spot_y)*ry))
+				spot_w = int(spot_x*rx)
+				spot_h = int(spot_y*ry)
+				dgcoor = "{"+str(script_x)+","+str(script_y)+"}"
+				dgsize = " w,h = "+str(spot_w)+","+str(spot_h)
+			
 		
-		    #find cube face direction
-		    mycamrot = myscn.camera.rotation_euler
-		    crotx = int((mycamrot.x * 360/(2*math.pi))+.5)
-		    crotz = int((mycamrot.z * 360/(2*math.pi))+.5)
-		    print(crotz,crotx)
-		    
-		    if crotz == -90:
-		        facedir = 'EAST'
-		    elif crotz == -180:
-		        facedir = 'SOUTH'
-		    elif crotz == 90:
-		        facedir = 'WEST'
-		        print(facedir)
-		    elif crotx == 90:
-		        facedir = 'NORTH'
-		    elif crotx == 180:
-		        facedir = 'UP'
-		    elif crotx == 0:
-		        facedir = 'DOWN'
-		    else:
-		        facedir == 'n/a'
-		    print(facedir)
-		    dgcoor = "Spot("+facedir+","+dgcoor+")"   
-		    myscn.coor = dgcoor
-		    #display adjusted values
-		    print("\n\n_________________________")
-		    print("spot coordinates: "+dgcoor)
-		    print("spot dimensions: [",spot_w,",",spot_h,"]")
+			#find cube face direction
+			mycamrot = myscn.camera.rotation_euler
+			crotx = int((mycamrot.x * 360/(2*math.pi))+.5)
+			crotz = int((mycamrot.z * 360/(2*math.pi))+.5)
+			
+			if crotz == -90:
+				facedir = 'EAST'
+			elif crotz == -180:
+				facedir = 'SOUTH'
+			elif crotz == 90:
+				facedir = 'WEST'
+				print(facedir)
+			elif crotx == 90:
+				facedir = 'NORTH'
+			elif crotx == 180:
+				facedir = 'UP'
+			elif crotx == 0:
+				facedir = 'DOWN'
+			else:
+				facedir = '-'
+			dgcoor = "Spot("+facedir+","+dgcoor+")"   
+			myscn.coor = dgcoor
+			#display adjusted values
+			print("\n\n_________________________")
+			print("spot coordinates: "+dgcoor)
+			print("spot dimensions:"+ dgsize )
 		
-		    #only enable render option if a box has been created at least once
-		    boxdrawn = True
+			#only enable render option if a box has been created at least once
+			boxdrawn = True
 		
 		
 		def RenderSpot():
-		    global bu_bor
-		    global bu_crop
-		    global dg_fold
-		    global dgcoor
-		    
-		    #start - get access to render settings of current scene
-		    myscn = bpy.data.scenes[bpy.context.scene.name]
-		    myren = myscn.render
-		    
-		    #adjust the borders to pixels and the width/height to even-numbers
-		    for i in range(2):  #need to iterate twice to get it to settle
+			global bu_bor
+			global bu_crop
+			global dg_fold
+			global dgcoor
+			
+			#start - get access to render settings of current scene
+			myscn = bpy.data.scenes[bpy.context.scene.name]
+			myren = myscn.render
+			
+			#adjust the borders to pixels and the width/height to even-numbers
+			for i in range(2):  #need to iterate twice to get it to settle
 		
-		        rx = myren.resolution_x
-		        ry = myren.resolution_y
-		           
-		        #adjust left and bottom edges to pixel
-		        left_x = int((((myren.border_min_x)*rx)+.5))/rx
-		        bottom_y = int((((myren.border_min_y)*ry)+.5))/ry
-		        myren.border_min_x = left_x
-		        myren.border_min_y = bottom_y
-		           
-		        #adjust right and top edges to even-numbered pixel
-		        spot_x = 16*int((((myren.border_max_x-left_x)*rx)+.5)/16)/rx
-		        spot_y = 16*int((((myren.border_max_y-bottom_y)*ry)+.5)/16)/ry
-		        myren.border_max_x = left_x+spot_x
-		        myren.border_max_y = bottom_y+spot_y
-		           
-		        #adjust for inverted Dagon/Blender origin
-		        script_x = int(left_x*rx)
-		        script_y = int(ry-((bottom_y+spot_y)*ry))
-		        spot_w = int(spot_x*rx)
-		        spot_h = int(spot_y*ry)
-		        dgcoor = "{"+str(script_x)+","+str(script_y)+"}"
-		    
-		    #find cube face direction
-		    mycamrot = myscn.camera.rotation_euler
-		    crotx = int((mycamrot.x * 360/(2*math.pi))+.5)
-		    crotz = int((mycamrot.z * 360/(2*math.pi))+.5)
-		    print(crotz,crotx)
-		    
-		    if crotz == -90:
-		        facedir = 'EAST'
-		    elif crotz == -180:
-		        facedir = 'SOUTH'
-		    elif crotz == 90:
-		        facedir = 'WEST'
-		        print(facedir)
-		    elif crotx == 90:
-		        facedir = 'NORTH'
-		    elif crotx == 180:
-		        facedir = 'UP'
-		    elif crotx == 0:
-		        facedir = 'DOWN'
-		    else:
-		        facedir == 'n/a'
-		    print(facedir)
-		    dgcoor = "Spot("+facedir+","+dgcoor+")"   
-		    myscn.coor = dgcoor
+				rx = myren.resolution_x
+				ry = myren.resolution_y
+				   
+				#adjust left and bottom edges to pixel
+				left_x = int((((myren.border_min_x)*rx)+.5))/rx
+				bottom_y = int((((myren.border_min_y)*ry)+.5))/ry
+				myren.border_min_x = left_x
+				myren.border_min_y = bottom_y
+				   
+				if (myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA'):
+					#adjust width and height to modulo 16 pixel if video
+					spot_x = 16*int((((myren.border_max_x-left_x)*rx)+.5)/16)/rx
+					spot_y = 16*int((((myren.border_max_y-bottom_y)*ry)+.5)/16)/ry
+				else:
+					#adjust width and height to pixel
+					spot_x = int(((myren.border_max_x-left_x)*rx)+.5)/rx
+					spot_y = int(((myren.border_max_y-bottom_y)*ry)+.5)/ry			
+				myren.border_max_x = left_x+spot_x
+				myren.border_max_y = bottom_y+spot_y
+				   
+				#adjust for inverted Dagon/Blender origin
+				script_x = int(left_x*rx)
+				script_y = int(ry-((bottom_y+spot_y)*ry))
+				spot_w = int(spot_x*rx)
+				spot_h = int(spot_y*ry)
+				dgcoor = "{"+str(script_x)+","+str(script_y)+"}"
+				dgsize = " w,h = "+str(spot_w)+","+str(spot_h)
+			
+			#find cube face direction
+			mycamrot = myscn.camera.rotation_euler
+			crotx = int((mycamrot.x * 360/(2*math.pi))+.5)
+			crotz = int((mycamrot.z * 360/(2*math.pi))+.5)
+			
+			if crotz == -90:
+				facedir = 'EAST'
+			elif crotz == -180:
+				facedir = 'SOUTH'
+			elif crotz == 90:
+				facedir = 'WEST'
+				print(facedir)
+			elif crotx == 90:
+				facedir = 'NORTH'
+			elif crotx == 180:
+				facedir = 'UP'
+			elif crotx == 0:
+				facedir = 'DOWN'
+			else:
+				facedir = '-'
+			dgcoor = "Spot("+facedir+","+dgcoor+")"
+			stmpcoor = facedir[0]+"{"+str(script_x)+","+str(script_y)+"} ["+str(spot_w)+","+str(spot_w)+"]"
+			myscn.coor = dgcoor
 		
 		
-		    #create backups of everything used
-		    bu_ufe = myren.use_file_extension
-		    bu_ff = myren.image_settings.file_format 
-		    bu_fr = myren.fps
-		    bu_ovw = myren.use_overwrite
-		    bu_stmp = myren.use_stamp
-		    bu_path = myren.filepath
-		    bu_stuse = myren.use_stamp
-		    bu_stcam = myren.use_stamp_camera
-		    bu_stdate = myren.use_stamp_date
-		    bu_stfilename = myren.use_stamp_filename
-		    bu_stframe = myren.use_stamp_frame
-		    bu_stlens = myren.use_stamp_lens
-		    bu_stmark = myren.use_stamp_marker
-		    bu_stnote = myren.use_stamp_note
-		    bu_strdtm = myren.use_stamp_render_time
-		    bu_stscn = myren.use_stamp_scene
-		    bu_stss = myren.use_stamp_sequencer_strip
-		    bu_sttime = myren.use_stamp_time
-		    
+			#create backups of everything used
+			bu_ufe = myren.use_file_extension
+			bu_ff = myren.image_settings.file_format 
+			bu_fr = myren.fps
+			bu_ovw = myren.use_overwrite
+			bu_stmp = myren.use_stamp
+			bu_path = myren.filepath
+			bu_stuse = myren.use_stamp
+			bu_stcam = myren.use_stamp_camera
+			bu_stdate = myren.use_stamp_date
+			bu_stfilename = myren.use_stamp_filename
+			bu_stframe = myren.use_stamp_frame
+			bu_stlens = myren.use_stamp_lens
+			bu_stmark = myren.use_stamp_marker
+			bu_stnote = myren.use_stamp_note
+			bu_strdtm = myren.use_stamp_render_time
+			bu_stscn = myren.use_stamp_scene
+			bu_stss = myren.use_stamp_sequencer_strip
+			bu_sttime = myren.use_stamp_time
+			bu_stfontsz = myren.stamp_font_size
+			bu_stcolr = myren.stamp_foreground
+			bu_stbkgr = myren.stamp_background
+			
 		#   setup for render
-		    myren.use_file_extension = False
-		    myren.image_settings.file_format = myscn.type
-		    myren.use_stamp = False
+			myren.use_file_extension = False
+			myren.image_settings.file_format = myscn.type
+			myren.use_stamp = False
 		
-		    #use filename
-		    myren.filepath = dgfilepath
-		    myren.use_overwrite = myscn.ovwrt   
+			#use filename
+			myren.filepath = dgfilepath
+			myren.use_overwrite = myscn.ovwrt   
 		
-		    #set render file stuff
-		    myren.use_file_extension = False
-		    myren.image_settings.file_format = myscn.type
-		    myren.use_stamp = False
-		    
-		    #check if desired to overwrite files - doesn't seem to work on stills
-		    myren.use_overwrite = myscn.ovwrt
-		    
-		    #col.active = False
-		    #render it out!
-		    if (myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA'):
-		        print("rendering movie..."+dgfilepath)
-		        bpy.ops.render.render(animation=True)
-		    else:
-		        print("rendering image..."+dgfilepath)
-		        bpy.ops.render.render(animation=False,write_still=True)  
-		    
-		    #display adjusted values again
-		    print("\n\n_________________________")
-		    print("spot coordinates: "+dgcoor)
-		    #print("spot dimensions: [",spot_w,",",spot_h,"]")
-		    
-		    #render final image with dimensions, leave data in Stamp Notes
-		    myren.use_stamp = True
-		    myren.use_stamp_camera = False
-		    myren.use_stamp_date = False
-		    myren.use_stamp_filename = False
-		    myren.use_stamp_frame = False
-		    myren.use_stamp_lens = False
-		    myren.use_stamp_marker = False
-		    myren.use_stamp_note = True
-		    myren.use_stamp_render_time = False
-		    myren.use_stamp_scene = False
-		    myren.use_stamp_sequencer_strip = False
-		    myren.use_stamp_time = False
+			#set render file stuff
+			myren.use_file_extension = False
+			myren.image_settings.file_format = myscn.type
+			myren.use_stamp = False
+			
+			#check if desired to overwrite files - doesn't seem to work on stills
+			myren.use_overwrite = myscn.ovwrt
+			
+			#col.active = False
+			#render it out!
+			if (myscn.type == 'AVI_RAW') or (myscn.type == 'THEORA'):
+				print("rendering movie..."+dgfilepath)
+				bpy.ops.render.render(animation=True)
+			else:
+				print("rendering image..."+dgfilepath)
+				bpy.ops.render.render(animation=False,write_still=True)  
+			
+			#display adjusted values again
+			print("\n\n_________________________")
+			print("spot coordinates: "+dgcoor)
+			print("spot dimensions:"+dgsize)
+			
+			#render final image with dimensions, leave data in Stamp Notes
+			myren.use_stamp = True
+			myren.use_stamp_camera = False
+			myren.use_stamp_date = False
+			myren.use_stamp_filename = False
+			myren.use_stamp_frame = False
+			myren.use_stamp_lens = False
+			myren.use_stamp_marker = False
+			myren.use_stamp_note = True
+			myren.use_stamp_render_time = False
+			myren.use_stamp_scene = False
+			myren.use_stamp_sequencer_strip = False
+			myren.use_stamp_time = False
+			myren.stamp_font_size = 10
+			myren.stamp_foreground = (1,0.7,0,1)
+			myren.stamp_background = (0,0,0,1)
+			myren.stamp_note_text = stmpcoor
 		
-		    myren.stamp_note_text = dgcoor
+			#render (again, for now) a reference image with coordinates
+			bpy.ops.render.render(animation=False)
 		
-		    #render (again, for now) a reference image with coordinates
-		    bpy.ops.render.render(animation=False)
-		    #myren.stamp_note_text = "{"+str(script_x)+","+str(script_y)+"}"
+			#copy special reference image to target directory, video or image
+			ref_image = bpy.data.images["Render Result"]
+			ref_filepath = myscn.txtFile + dgfold + myscn.txtName + "_ref.jpg"
+			ref_image.file_format = 'JPEG'
+			ref_image.save_render(filepath= ref_filepath)
 		
-		    #copy special reference image to target directory, video or image
-		    ref_image = bpy.data.images["Render Result"]
-		    ref_filepath = myscn.txtFile + dgfold + myscn.txtName + "_ref.jpg"
-		    ref_image.file_format = 'JPEG'
-		    ref_image.save_render(filepath= ref_filepath)
-		
-		    #restore all render settings
-		    myren.use_border = bu_bor
-		    myren.use_crop_to_border = bu_crop
-		    myren.use_file_extension = bu_ufe
-		    myren.image_settings.file_format = bu_ff
-		    myren.fps = bu_fr
-		    myren.use_overwrite = bu_ovw
-		    myren.filepath = bu_path
-		    myren.use_stamp = bu_stuse
-		    myren.use_stamp_camera = bu_stcam
-		    myren.use_stamp_date = bu_stdate
-		    myren.use_stamp_filename = bu_stfilename
-		    myren.use_stamp_frame = bu_stframe
-		    myren.use_stamp_lens = bu_stlens
-		    myren.use_stamp_marker = bu_stmark
-		    myren.use_stamp_note = bu_stnote
-		    myren.use_stamp_render_time = bu_strdtm
-		    myren.use_stamp_scene = bu_stscn
-		    myren.use_stamp_sequencer_strip = bu_stss
-		    myren.use_stamp_time = bu_sttime
-		
+			#restore all render settings
+			myren.use_border = bu_bor
+			myren.use_crop_to_border = bu_crop
+			myren.use_file_extension = bu_ufe
+			myren.image_settings.file_format = bu_ff
+			myren.fps = bu_fr
+			myren.use_overwrite = bu_ovw
+			myren.filepath = bu_path
+			myren.use_stamp = bu_stuse
+			myren.use_stamp_camera = bu_stcam
+			myren.use_stamp_date = bu_stdate
+			myren.use_stamp_filename = bu_stfilename
+			myren.use_stamp_frame = bu_stframe
+			myren.use_stamp_lens = bu_stlens
+			myren.use_stamp_marker = bu_stmark
+			myren.use_stamp_note = bu_stnote
+			myren.use_stamp_render_time = bu_strdtm
+			myren.use_stamp_scene = bu_stscn
+			myren.use_stamp_sequencer_strip = bu_stss
+			myren.use_stamp_time = bu_sttime
+			myren.stamp_font_size = bu_stfontsz
+			myren.stamp_foreground = bu_stcolr 
+			myren.stamp_background = bu_stbkgr
+			
 		def register():
-		    bpy.utils.register_module(__name__)
+			bpy.utils.register_module(__name__)
 		
 		
 		def unregister():
-		    bpy.utils.unregister_module(__name__)
+			bpy.utils.unregister_module(__name__)
 		
 		
 		if __name__ == "__main__":
-		    register()
+			register()
 
  

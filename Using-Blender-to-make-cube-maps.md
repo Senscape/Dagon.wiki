@@ -34,3 +34,5 @@ output path to the desired folder and file-name, but append a '####' into the fi
     Set the animation range in the Render Panel from 1 to 6.
 
     Then just click 'animate' and all six cube faces will be rendered while you sleep and be automatically ready for direct import to the game. (or packing using the ksconvert tool)
+
+* Just in...A Blender Addon for making cube-maps: [[Make Dagon Nodes]]

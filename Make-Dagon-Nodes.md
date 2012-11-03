@@ -12,7 +12,7 @@ But wait, there's more...
 
 -Features in work: automatically create B&W masks, automatically bundle your textures.  Both are currently not working.  (the bundler utility is not playing nice with Python)
 
-You can get the addon from my dropbox [here](https://www.dropbox.com/s/qq2q2dup9q02t4e/render_MakeDagonNodes.py) or if that doesn't work, cut and paste the script below into a file name "render_MakeDagonNodes.py" and save in your scripts folder.  Python is sensitive to tabs and spaces and you will probably have to clean it up in the Blender text editor.
+You can get the addon from my dropbox [here](https://www.dropbox.com/s/qq2q2dup9q02t4e/render_MakeDagonNodes.zip) or if that doesn't work, cut and paste the script below into a file name "render_MakeDagonNodes.py" and save in your scripts folder.  Python is sensitive to tabs and spaces and you will probably have to clean it up in the Blender text editor.
 BTW, this has not been tested in Mac or Linux, only Windows.
 
 There is also a thread on the forum for pictures, discussion, requests, bugs, and cake, although that might be a bit dried out by now.
@@ -21,7 +21,7 @@ The script
 
 
 			#Make Dagon Nodes V1 - Aug 28, 2012
-			#Created by Mathew Carson (Shadowphile)
+			#Created by Matthew Carson (Shadowphile)
 			#shadowphile@gmail.com
 			
 			

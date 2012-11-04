@@ -1,10 +1,9 @@
 **Description -** 
-At start, there are four chests with closed lids.  Each chest is visible from at least two of the nodes in the room.  Each chest needs to be opened individually and then to be seen as open in the other nodes.  To open a chest, one must click on it to get a close-up slide, then click on the latch to release the lid, then a video plays of the lid being opened.  
-
-This is a variation on Agustin's shower patches and I thought it might be useful to someone else.  I may have done this awkwardly, so please correct or make suggestions for improvement at will.    
+At start, there are four chests with closed lids.  Each chest is visible from at least two of the nodes in the room.  Each chest needs to be opened individually and then to be seen as open in the other nodes.  To open a chest, one must click on it to get a close-up slide, then click on the latch to release the lid, then a video plays of the lid being opened.  This is a variation on Agustin's shower patches and I thought it might be useful to someone else.  
 
 **Assets needed -** 
 * /Audio/chest_lid_down.ogg
+
 
 * /Images/patch_chest1_open_n1.png
 * /Images/patch_chest1_open_n2.png
@@ -17,6 +16,7 @@ This is a variation on Agustin's shower patches and I thought it might be useful
 * /Images/patch_chest5_open_n1.png
 * /Images/patch_chest5_open_n2.png
 
+
 * /Images/still_chest1_closed.png
 * /Images/still_chest1_open.png
 * /Images/still_chest3_closed.png
@@ -25,6 +25,7 @@ This is a variation on Agustin's shower patches and I thought it might be useful
 * /Images/still_chest4_open.png
 * /Images/still_chest5_closed.png
 * /Images/still_chest5_open.png
+
 
 * /Video/Chest1_opens.png
 * /Video/Chest3_opens.png
@@ -257,3 +258,6 @@ This is a variation on Agustin's shower patches and I thought it might be useful
     		self:stop() --deactivate the latch
     		self:disable()
     	end)
+
+Imari
+9-6-2012

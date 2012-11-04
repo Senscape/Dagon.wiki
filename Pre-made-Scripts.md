@@ -4,3 +4,4 @@
 * Contributed LUA Modules for Dagon
  * [[The Inventory]] - things you can take and break
 * Code Examples
+ * [[Using Patches to open multiple items]]

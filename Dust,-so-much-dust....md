@@ -18,13 +18,15 @@ http://msdn.microsoft.com/en-us/library/system.windows.media.colors.aspx#Y0
 Select the C++ tag under the "Syntax" heading and scroll to the bottom of the page for a neat color chart.  I tried several and they worked.  
 
 You can change the dust effect when entering or leaving a room.  To turn on fuschia particles when going into a new room -
+
     addDoor(node, destination_node, NORTH, "type_of_door_sound",
     	function()
     		effects.dust = 90
-                effects.dustColor = 0xFFFF00FF
-    	end)
-	
+         effects.dustColor = 0xFFFF00FF
+    	end)	
+
 To turn off particles when exiting the room  - 
+
     addDoor(node, destination_node, SOUTH, "type_of_door_sound",
     	function()
     		effects.dust = 0

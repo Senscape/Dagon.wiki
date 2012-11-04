@@ -17,6 +17,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 ### Tutorials
 
 * [[Basics]]
+* [[Getting Started with Dagon in Windows]]
 * [[First Steps]]
 * [[How To Add A Splash Screen]]
 

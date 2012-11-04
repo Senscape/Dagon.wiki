@@ -33,8 +33,13 @@ Audio must be in Ogg format and Videos in Ogv.  Some of these files also have a 
 
 Cursors are Tga format with transparency, 128 x 128 pixels, 72 dpi.  Fonts are TrueType.  
 
-Nodes represent the "steps" within each room and these are in the Tex format, which is native to Dagon.  To make each node you'll need to render out a cubic panorama as six 2048 x 2048 sides in Tga format.  You can use 512 x 512, 1024 x 1024, etc., but Dagon currently calculates using the 2048 x 2048 sizing, so beware. The method for creating these cubic panoramas varies from program to program.  Examples in Blender, Vue d'Esprit, and Thea are covered on the wiki (https://github.com/Senscape/Dagon/wiki/All-About-Cube-maps).  You'll need to combine and convert the Tgas to Tex format with the ksconvert.exe utility and this is also described on the wiki (https://github.com/Senscape/Dagon/wiki/Making-bundled-.tex-files-with-KSConvert-Utility). 
+Nodes represent the "steps" within each room and these are in the Tex format, which is native to Dagon.  To make each node you'll need to render out a cubic panorama as six 2048 x 2048 sides in Tga format.  You can use 512 x 512, 1024 x 1024, etc., but Dagon currently calculates using the 2048 x 2048 sizing, so beware. The method for creating these cubic panoramas varies from program to program.  Examples in Blender, Vue d'Esprit, and Thea are covered on the wiki ([[All About Cube maps]]).  You'll need to combine and convert the Tgas to Tex format with the ksconvert.exe utility and this is also described on the wiki ([[
+Making bundled .tex files with KSConvert Utility 
+]]). 
 
 The images folder contains various image files in jpg, png, or tga format used for as overlays.  This includes the images needed for any module overlays such as the journal, intro, and readme, as well as the patches used on spots.   
 
 9.  The Rooms folder contains a Lua file for each area in your game.  In each room file you'll add and connect the nodes, add music or ambience, and add in the interactivity and puzzles that make up the bulk of your game.  At this point, I'd suggest looking at _Cafeteria.lua_ carefully and reading Agustin's comments, then running Dagon.exe in the Asylum teaser and seeing the results of the code.  Do this with each room to understand by example how each bit works.  There is much more information on the wiki, but hopefully, this will be enough to get you started.
+
+Imari
+11-3-2012

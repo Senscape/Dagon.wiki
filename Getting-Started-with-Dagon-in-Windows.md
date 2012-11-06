@@ -2,9 +2,9 @@ There are really two ways to make a game with Dagon.  One is by working with the
 
 1.  Download the latest release of Dagon, which is in the form of the _Asylum_ teaser and unzip it.  It's available here --> http://www.FaceThehorror.com/teaser. 
 
-2.  Play the _Asylum_ demo.  To do this, just double click the _Dagon.exe_. file.  You'll see that Asylum is a series of "steps" through 360 degree nodes.  It also utilizes overlays, animations, sound, and particle effects.  When you've familiarized yourself with _Asylum_, press ESC to exit the demo. 
+2.  Play the _Asylum_ demo.  To do this, just open up the folder and double click the _Dagon.exe_. file.  You'll see that Asylum is a series of "steps" through 360 degree nodes.  It also utilizes overlays, animations, sound, and particle effects.  When you've familiarized yourself with _Asylum_, press ESC to exit the demo. 
 
-3.  Open up the _Asylum_ folder folder and just click on the _Dagon.exe_ file to try it out, then take a look at the file structure in the folder.  You can read the Cfg file and all of the Lua files with a simple text editor or better yet in LuaEdit 2010 (http://luaedit.sourceforge.net/) or Notepad++ (http://notepad-plus-plus.org/).  Agustin has heavily commented the files.  
+3.  Open up the _Asylum_ folder again and take a look at the file structure.  The Cfg file and all of the Lua files can be read with a simple text editor or better yet in LuaEdit 2010 (http://luaedit.sourceforge.net/) or Notepad++ (http://notepad-plus-plus.org/).  Agustin has heavily commented the files.  
 
 4.  Again, to use the engine for your own game, you're going to build on top of the Asylum teaser, gradually adding your files and removing the Asylum files. So first, copy the entire Asylum teaser folder to a location of your choice and rename it.  Rename the copy folder to the name of your game.    
 

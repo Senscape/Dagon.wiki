@@ -22,12 +22,12 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 * [[Basics]]
 * [[Getting Started with Dagon in Windows]]
 * [[First Steps]]
-* [[How To Add A Splash Screen]]
+* [[How to Add a Splash Screen]]
 * [[Dust, so much dust...]]
 
 ### Creating Media for Dagon
 
-* [[All About Cube maps]]
+* [[All About Cube Maps]]
 * [[All About Video]]
 * [[All About Audio]]
 

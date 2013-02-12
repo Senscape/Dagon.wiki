@@ -43,6 +43,7 @@ _Be warned: this section is under heavy development and rather messy!_
 * Andis Anastasis
 * Cleo Mullins
 * Gerardo Heidel
+* James Wilson
 * Matthew Carson
 
 

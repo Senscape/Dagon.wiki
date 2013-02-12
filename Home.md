@@ -39,6 +39,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 ### Contributors
 
 * Agustín Cordes
+* Andis Anastasis
 * Cleo Mullins
 * Gerardo Heidel
 * Matthew Carson

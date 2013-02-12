@@ -11,6 +11,7 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 * [[In-game Editor]]
 
 ### Using Dagon
+_Be warned: this section is under heavy development and rather messy._
 
 * [[Dagon Overview]]
 * [[Scripting with Dagon]]

@@ -12,11 +12,10 @@ If you wish to contribute to the engine code, please make sure you review the Gu
 
 ### Using the Dagon Engine
 
-* [[Using Dagon]]
-  * [[Dagon Overview]]
-  * [[Scripting with Dagon]]
-  * [[Command Reference]]
-  * [[Pre-made Scripts]]
+* [[Dagon Overview]]
+* [[Scripting with Dagon]]
+* [[Command Reference]]
+* [[Pre-made Scripts]]
 
 ### Tutorials
 

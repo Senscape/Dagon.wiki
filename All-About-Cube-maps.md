@@ -9,7 +9,7 @@ A panoramic image (or set of images) assumes the viewer is at a particular locat
 ***
 ***
 
-### Making Cube-maps
+### Making cube-maps
 First a scene is setup in some kind of modeling program.  Unlike normal renders, a panoramic render requires a scene to be modeled in _all_ directions as if it were a real place, not just a stage.
 Then the camera is rotated in six different directions and an image rendered for each direction.
 Those six images are then used by a panoramic player (Dagon in this instance but many VR players can use cube-maps) where the images are pasted together into one big panoramic backdrop and displayed in a way that allows the person to change what direction they are looking at.
@@ -40,6 +40,21 @@ for older computers.
 
 * 4096 ..Super-high image quality, will load even slower and only an option if a 'power-gamer' mode is 
 desired for players with powerful computers.
+
+### Scene layout tips for cube-maps
+
+Working on a scene in a 3D editing package and seeing the rendered result in Dagon can sometimes contrast quite a bit. Typically, objects can appear closer and scenes smaller than expected. The is related to the Field Of View (FOV) that Dagon uses (default FOV setting is 55). As a result, much time can be wasted rearranging and re-rendering high-poly scenes so they appear as intended when viewed in Dagon.
+
+Here are a few tips to help with scene layout:
+* Roughly block out scenes using simple low-poly 3D shapes to represent various objects, doorways, rooms, etc.
+* Don't use (or temporarily turn off) any processor-heavy render settings (subdivisions, anti-aliasing, reflections, transparency, etc.).
+* Objects can now be re-arranged and cube-map images re-rendered very quickly to suit the desired Dagon FOV.
+* Spaces between nodes may also need to be adjusted. It may even mean removing nodes altogether or adding additional ones.
+* Once satisfied with how the simplified view looks when running in Dagon, replace the low-poly proxy shapes with high-poly versions and turn on the processor-intensive render settings again for the final renders. 
+
+In the long run, these few extra steps will save substantial time consuming re-rendering of high-poly graphics to get layouts 'just right'.
+
+Another benefit of doing simplified versions of scenes is that the process can also be great for rapid prototyping your game. It will allow issues to be identified much sooner that are related to oversights with node navigation, puzzles, story plotting, etc. If you can identify these sooner (in simple form) than it means a lot less effort later in the development process when issues tend to be more hassle to rectify.
 
 ### Making cube-maps in specific programs
 

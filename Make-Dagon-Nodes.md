@@ -1,6 +1,6 @@
 This Blender 2.63 addon will help automate the creation of node textures.
 
--Automatically render to the proper Dagon directory as PNGs or TGAs with the proper filename format.
+-Automatically render to the proper Dagon directory as PNGs or TGAs with the proper filename format.  
 -Specify a name for the node files.  
 -Select any or all 6 faces to render  
 -Set the resolution  

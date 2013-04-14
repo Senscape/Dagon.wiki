@@ -1,4 +1,4 @@
-### This is a Blender (ver 2.63) add-on to help create mini-videos.  
+### This is a Blender (tested on ver 2.63-2.66) add-on to help create mini-videos.  
 ![panel in Blender](http://www.pasteall.org/pic/show.php?id=36700)
 ### What this script does  
 This script cuts out a mini-region of the camera's viewport and saves it as a video or image directly compatible for attaching to a Dagon spot.  It should be understood that to 'animate' a section of a node's background graphics, an overlayed video needs to come from the exact same rendering step, and placed in the correct location with respect to the face texture, or the video will not blend into the background properly.

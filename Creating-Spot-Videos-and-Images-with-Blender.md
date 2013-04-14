@@ -41,7 +41,7 @@ Blender has an ideal tool for this, the 'border' render command ('Ctrl-B').   Th
   * For the most part, all settings in Blender should remain unchanged as they are saved and restored after the spot operation.  
 
 ## Installation  
-To use, download from [here](https://www.dropbox.com/s/9cq9rplfxo7qriv/render_MakeDagonSpot.py) and save into your scripts directory.  This is my personal Dropbox.
+To use, download from [here](https://www.dropbox.com/s/0xwk75lytp3vvgy/render_MakeDagonSpot.zip) and save into your scripts directory.  This is my personal Dropbox.
 Actually, you can save it anywhere and use the 'Install Addon' button in User Preferences, but in the default scripts folder it will be automatically loaded when you start Blender.  
 Once it is loaded, open User Preferences, 'Addons' tab, ensure 'Community' button is highlighted.  You will find it in the Render category.  Enable the check-button next to the excited-man icon and the Panel will load up in the 3D Viewport, Tools region.  You may have to scroll to see it.  
 

@@ -4,7 +4,7 @@
 * object:setFadeLevel(??)
  * Not tested...        
 * object:setFadeSpeed(speed)
- * speed is one of the following {SLOWEST,SLOW,FAST,FASTEST}
+ * speed is one of the following {SLOWEST, SLOW, FAST, FASTEST}
 * object:setName(“name”)
  * Not tested
 * object:setDefaultFadeLevel(??)
@@ -75,8 +75,7 @@
 ## Spot Object  
 * Spot object = Spot(value from Spot direction table, Outline table, table of options)  
  * Creates a Spot object, but note that it only describes the shape, direction, and general behavior.    
- * Available directions:  (??? limited to the cube faces?)  
-   NORTH, EAST, WEST, SOUTH, UP, DOWN  
+ * Available directions: NORTH, EAST, WEST, SOUTH, UP, DOWN  
  * Outline table = table of x,y coordinate pairs on a cube face to define the spot's location and shape.    
    Coordinates are with respect to the upper left corner of cube face.  
    Note that Spots with audio objects will place them at the first coordinate pair specified.    
@@ -84,30 +83,30 @@
    _Example:_ {x1,y1} would indicate location of an audio source.  It will pan with the camera.  
     ??? What happens if the order is out of sequence and does not cleanly trace the outline?  
  * Because Spots can contain a number of object types: audio, feed, video, etc, then the table of options can contain any combination of values intended for an object that is or will be attached.  Otherwise they are ignored.  These values become the default value for attached objects unless the attached objects themselves have had an option set.
- * auto = true/false  What does ‘auto’ mean?    
+ * auto = true/false  Activates as soon as the player enters the node.    
  * volume = 0 to 100  
- * ?? sync = true/false  What does ‘sync’ mean?  
- * loop = true/false    
-   Loops the attached video or audio??  
+ * sync = true/false  Indicates whether the engine should wait until the video stops playing or not.  
+ * loop = true/false  Loops the attached video or audio.  
 * type object = spot:attach(Spot type, filename or object)  
  * ?? ‘type object’ is whatever the object type that was attached.  
  * ?? Filename or object depends on what the Spot type was used  
  * See Spot types below for details of each  
 * spot:disable()  
- * ?? Becomes inactive and invisible and inaudible?  
+ * Makes the spot inactive and invisible and inaudible?  
+ * Spot will remain unresponsive unless it is enabled()   
 * spot:enable()  
- * ?? Does this force any events, timers, audio or video to automatically start?  What if has been stopped by the spot:stop() command?  
+ * Activates the spot so that when clicked it performs any actions attributed to it.
 * spot:start()  
- * ??Needs details, see above.  
+ * Runs the spots functions, audio, video, etc.
 * spot:stop()  
- * ??Needs details, see above.  
+ * Stops all of the spots functions, audio, and video.
 * spot:setCursor(cursor type)  
  * Sets the default cursor whenever mouse hovers over a spot.  
  * See table of cursor types  
 * spot:play()  
- * ??? details!  
+ * Causes the video, audio, functions, etc. that are attached to a spot to start playing  
 * boolean = spot:isPlaying()  
- * Returns whether a spot is playing.  Need definition of what a ‘playing spot’ means.  
+ * Returns whether a spot is playing.    
 * Spot types:  
  * AUDIO    
    Attaches an audio object to the spot, see audio objects for options than can follow.  
@@ -218,16 +217,17 @@
 * audio options:  
  * loop  = true/false  
  * volume = 0 to 100  
- * sync??  
+ * sync = true/false (The engine waits until the audio finishes playing or not.)  
 
 ## Video  (this is a mess, I basically have no information)  
 * Video object = Video(auto,loop,sync)  
 * Creates a Video object  
-* loop  = true/false  
-* volume = 0 to 100  
+* loop  = true/false (Should the video loop or play once and stop.) 
+* volume = 0 to 100 
+* sync = true/false (The engine waits until the video finishes playing or not.)   
 // Checks
 
-o	    bool doesAutoplay();  
+o	    bool doesAutoplay(); 
 o	    bool hasNewFrame();  
 o	    bool hasResource();  
 o	    bool isLoaded();  
@@ -308,7 +308,6 @@ Many of these can be read, not tested though..
 * Camera Tools  
 Diverse set of tools that affect the viewport camera
  * camera.fov = deg  .... sets the field-of-view in degrees.  Usable range is 5 to 165. Can also be read.
-
 
 ## Top-Level Dagon Commands   
 All of these commands can be called from anywhere  

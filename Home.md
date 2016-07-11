@@ -1,4 +1,4 @@
-![Logo](https://github.com/downloads/Senscape/Dagon/BrandSmall.png)
+![Logo](https://raw.githubusercontent.com/Senscape/Dagon/master/extras/brand_small.png)
 
 Welcome to the Dagon Wiki. This is an ongoing effort to document the internals of the engine, explain its usage to newcomers with tutorials, share tips, and plan ahead. Anything goes as long it is related to Dagon. For example, tips to render cubemaps in Blender or other modeling applications.
 

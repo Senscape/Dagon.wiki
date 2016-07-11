@@ -60,6 +60,15 @@ What this means is you can store nodes and functions and other types of complex 
 
 Whew, that was quite a mouthful - but I know you can handle it ;)
 
+## What will be saved?
+
+* Player position (current room, current node)
+* Enable/disable status of all spots (not just current room)
+* Status of audio objects for current room
+* Camera direction
+* Field of view
+* Timers that were running
+
 ## API
 There are three functions that are particularly important.
 

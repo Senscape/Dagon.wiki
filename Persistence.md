@@ -68,6 +68,7 @@ Whew, that was quite a mouthful - but I know you can handle it ;)
 * Camera direction
 * Field of view
 * Timers that were running
+* Control mode
 
 ## API
 There are three functions that are particularly important.

@@ -17,7 +17,7 @@ The system tries to be non intrusive, nonetheless these are the rules thou shall
 
 * All nodes, slides, spots and their attachments must be created unconditionally
 
-Consider a spot that becomes usable after some action has been completed but not before. One way to do this, would be to attach a function that is called when said action is completed. That function would then create the spot. This **won't** go well with the current save system. Instead, you should create the spot outside the scope of any function and then immediately disable it after its creation. Then, a function that enables the spot can be called when aforementioned action has been completed.
+Consider a spot that becomes unusable after some action has been completed but not before. One way to do this, would be to attach a function that is called when said action is completed. That function would then create the spot. This **won't** go well with the current save system. Instead, you should create the spot outside the scope of any function and then immediately disable it after its creation. Then, a function that enables the spot can be called when aforementioned action has been completed.
 More generally, a Room must create all of its spots (etc. see above) simply by loading the room's script file. Loading as in: the same way you load a Room with the `room 'MyRoom'` command. This basically amounts to creating the room "unconditionally".
 
 * Make sure Dagon knows all of your rooms before saving and loading

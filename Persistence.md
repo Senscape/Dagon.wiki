@@ -26,7 +26,7 @@ Consider a game where you start in room A. Room A has a door to room B. As you k
 
 * Make sure none of your Spot, Node, Slide or Audio objects are anonymous
 
-This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Likewise, any variable names need to uniquely identify an object (very specific names are good then). You can check the log to see if any of these are violated.
+This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Likewise, any variable names need to uniquely identify an object (very specific names are good then). You can check the log to see if a variable name is not unique enough.
 
 **4. Take your pick! (about what you want to save)**
 

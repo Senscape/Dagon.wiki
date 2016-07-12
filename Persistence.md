@@ -20,7 +20,7 @@ The system tries to be non intrusive, nonetheless these are the rules thou shall
 Consider a spot that becomes usable after some action has been completed but not before. One way to do this, would be to attach a function that is called when said action is completed. That function would then create the spot. This **won't** go well with the current save system. Instead, you should create the spot outside the scope of any function and then immediately disable it after its creation. Then, a function that enables the spot can be called when aforementioned action has been completed.
 More generally, a Room must create all of its spots (etc. see above) simply by loading the room's script file. Loading as in: the same way you load a Room with the `room 'MyRoom'` command. This basically amounts to creating the room "unconditionally".
 
-* Make sure Dagon knows all of your rooms before the first save
+* Make sure Dagon knows all of your rooms before saving and loading
 
 Consider a game where you start in room A. Room A has a door to room B. As you know, before you can switch to room B you have to use the `room 'RoomB'` command, and then you can `switch(RoomB)`. You see, Dagon doesn't know room B exists until it has seen the `room 'RoomB'` command. Therefore you may experience incorrect behaviour if you save in room A, go to room B, do stuff in room B and then reload into room A. You would expect your changes in room B to be reverted, but they aren't if Dagon didn't know about room B when you saved in room A. The solution would simply be to place `room 'RoomB'` at the top of RoomA.lua
 

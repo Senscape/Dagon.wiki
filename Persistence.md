@@ -24,6 +24,10 @@ More generally, a Room must create all of its spots (etc. see above) simply by l
 
 Consider a game where you start in room A. Room A has a door to room B. As you know, before you can switch to room B you have to use the `room 'RoomB'` command, and then you can `switch(RoomB)`. You see, Dagon doesn't know room B exists until it has seen the `room 'RoomB'` command. Therefore you may experience incorrect behaviour if you save in room A, go to room B, do stuff in room B and then reload into room A. You would expect your changes in room B to be reverted, but they aren't if Dagon didn't know about room B when you saved in room A. The solution would simply be to place `room 'RoomB'` at the top of RoomA.lua
 
+* Make sure none of your Spot, Node, Slide or Audio objects are anonymous
+
+This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Likewise, any variable names need to uniquely identify an object (very specific names are good then). You can check the log to see if any of these are violated.
+
 **4. Take your pick! (about what you want to save)**
 
 The system tries to be simple, but strives to give control to the script developer. As such, Dagon will automatically create a table named `dgPersistence`. It is in this table that you put the data you want saved. Consider a flag you want saved. Before your code might have looked like

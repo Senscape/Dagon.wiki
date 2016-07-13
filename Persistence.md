@@ -26,7 +26,7 @@ Consider a game where you start in room A. Room A has a door to room B. As you k
 
 * Make sure none of your Spot, Node, Slide or Audio objects are anonymous
 
-This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Likewise, any variable names need to uniquely identify an object (very specific names are good then). You can check the log to see if a variable name is not unique enough.
+This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Additionally all variable names must uniquely identify an object (very specific names are good then and if you assign different objects to the same variable, only the first object assigned will be checked). **NOTE:** Two tables `t1` and `t2`both with a variable `mySpot` also violate the rule of assigning to the same variable.
 
 **4. Take your pick! (about what you want to save)**
 

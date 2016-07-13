@@ -66,6 +66,10 @@ These are
 
 What this means is you can store nodes and functions and other types of complex data in the table, but they won't have an effect on the save file. **NOTICE:** Such data won't be destroyed if it exists in `dgPersistence` when you load.
 
+**5. Don't rename Lua variables after game release!**
+
+Dagon uses the names of Lua variables to identify objects assigned to them across sessions, so if you change them you effectively invalidate players' save files!
+
 Whew, that was quite a mouthful - but I know you can handle it ;)
 
 ## What will be saved?

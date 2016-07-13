@@ -26,7 +26,11 @@ Consider a game where you start in room A. Room A has a door to room B. As you k
 
 * Make sure none of your Spot, Node, Slide or Audio objects are anonymous
 
-This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Additionally all variable names must uniquely identify an object (very specific names are good then and if you assign different objects to the same variable, only the first object assigned will be checked). **NOTE:** Two tables `t1` and `t2`both with a variable `mySpot` also violate the rule of assigning to the same variable. That case will be logged but same variable same table will unfortunately not be logged.
+This amounts to always assigning your Spot, Node, Slide and Audio objects to Lua variables. Additionally all variable names must uniquely identify an object (very specific names are good then and if you assign different objects to the same variable, only the first object assigned will be checked). **NOTE:** Two tables `t1` and `t2`both with a variable `mySpot` also violate the rule of assigning to the same variable. That case will be logged but same variable same table will unfortunately not be logged. Currently the best indication that you have duplicates in the variable names you assign Spots to, is to check the log for warnings of the form
+
+> No object mapping for Spot{COORDINATES}. State not saved.
+
+If you have any of these you can use an editor like [Notepad++](https://notepad-plus-plus.org/) to search for some of these coordinates across your script files and see if any Spots are assigned to equivalent variable names more than once.
 
 **4. Take your pick! (about what you want to save)**
 

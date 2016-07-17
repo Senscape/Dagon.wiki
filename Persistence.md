@@ -76,6 +76,7 @@ Whew, that was quite a mouthful - but I know you can handle it ;)
 
 * Player position (current room, current node)
 * Enable/disable status of all spots (not just current room)
+* Cursors assigned to individual spots
 * Previous Nodes for Slides
 * Status of audio objects for current room
 * Camera direction

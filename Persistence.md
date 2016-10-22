@@ -1,4 +1,4 @@
-Dagon has a persistence system under development. It is stable enough that we need Dagon developers to test the system with their games. However, it is recommended that you do not ship games with it just yet. That's because the file format is not finalized, it has so far only been tested with one game and the save files are extremely vulnerable to game changes (i.e. adding new spots, nodes and so on or deleting any from the game's scripts is highly likely to invalidate a save file).
+Dagon has a persistence system under development. It is stable enough that we need Dagon developers to test the system with their games. However, it is recommended that you do not ship games with it just yet. That's because the file format is not finalized and it has so far only been tested with one game.
 
 ## How do I get started?
 These are the things you need to do before you can use the system.

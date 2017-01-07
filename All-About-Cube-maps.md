@@ -4,7 +4,7 @@ Each 'node' in Dagon represents a view in the game.  The view can be either a si
 
 A panoramic image (or set of images) assumes the viewer is at a particular location. Their view can be represented by a cube with the viewer in the center.  Each face of the cube holds a particular image representing that direction.
 
-![Cubemap Projection](https://cloud.github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
+![Cubemap Projection](https://github.com/downloads/Senscape/Dagon/CubeFaceMapping.jpg)
 
 ***
 ***
